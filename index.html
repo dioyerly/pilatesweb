@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/ara.css">
+<link rel="stylesheet" href="css/ara.css?v=3">
 <link rel="preload" as="image" href="assets/video/hero-m.jpg">
 <script type="module" src="js/firebase-config.js"></script>
 </head>
@@ -109,127 +109,131 @@
   </div>
 </section>
 
-<!-- LA CLASE: EJERCICIO POR EJERCICIO -->
+<!-- LA CLASE: ARCOS -->
 <section class="clase" id="clase">
   <div class="wrap">
-    <div class="sec-head light">
-      <p class="kicker rv" data-i18n="clase.kicker">La clase, ejercicio por ejercicio</p>
-      <h2 class="h2 rv" data-i18n-html="clase.title">Así enseña <em>Ara.</em></h2>
-      <p class="sec-lead rv" data-i18n="clase.lead">Cinco ejercicios de la serie de piernas en correas del reformer. Cada uno se controla desde el centro del cuerpo.</p>
-    </div>
-
-    <div class="clase-grid">
-      <div class="clase-stage" aria-hidden="true">
-        <div class="stage-frame">
-          <video class="stage-v is-on" muted loop playsinline preload="none"></video>
-          <video class="stage-v" muted loop playsinline preload="none"></video>
-          <div class="stage-num"><b id="stageNum">01</b><span>/ 05</span></div>
-          <div class="stage-orig" id="stageOrig">Gambe tese a 45°</div>
-        </div>
-        <div class="stage-rail"><i id="stageRail"></i></div>
+    <div class="clase-head">
+      <div>
+        <p class="kicker" data-i18n="clase.kicker">La clase, ejercicio por ejercicio</p>
+        <h2 class="h2 wr" data-i18n-html="clase.title">Así enseña <em>Ara.</em></h2>
       </div>
-
-      <ol class="steps">
-        <li class="step" data-clip="c1-piernas-largas" data-orig="Gambe tese a 45°">
-          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/c1-piernas-largas.jpg" data-src="assets/video/c1-piernas-largas.mp4"></video>
-          <span class="step-n">01</span>
+      <p class="sec-lead" data-i18n="clase.lead">Cinco ejercicios de la serie de piernas en correas del reformer. Cada uno se controla desde el centro del cuerpo.</p>
+    </div>
+    <div class="arcs-wrap">
+      <div class="arcs" id="arcs">
+        <button class="arc is-on" type="button" data-k="0" aria-label="Piernas largas a 45°">
+          <video muted loop playsinline preload="none" poster="assets/video/c1-piernas-largas.jpg" data-src="assets/video/c1-piernas-largas.mp4"></video>
+          <span class="arc-spine"><b>01</b><i data-i18n="c1.name">Piernas largas a 45°</i></span>
+        </button>
+        <button class="arc" type="button" data-k="1" aria-label="Rana">
+          <video muted loop playsinline preload="none" poster="assets/video/c2-rana.jpg" data-src="assets/video/c2-rana.mp4"></video>
+          <span class="arc-spine"><b>02</b><i data-i18n="c2.name">Rana</i></span>
+        </button>
+        <button class="arc" type="button" data-k="2" aria-label="Rana hacia arriba">
+          <video muted loop playsinline preload="none" poster="assets/video/c3-rana-alta.jpg" data-src="assets/video/c3-rana-alta.mp4"></video>
+          <span class="arc-spine"><b>03</b><i data-i18n="c3.name">Rana hacia arriba</i></span>
+        </button>
+        <button class="arc" type="button" data-k="3" aria-label="Círculos de piernas">
+          <video muted loop playsinline preload="none" poster="assets/video/c4-circulos.jpg" data-src="assets/video/c4-circulos.mp4"></video>
+          <span class="arc-spine"><b>04</b><i data-i18n="c4.name">Círculos de piernas</i></span>
+        </button>
+        <button class="arc" type="button" data-k="4" aria-label="Tijeras">
+          <video muted loop playsinline preload="none" poster="assets/video/c5-tijeras.jpg" data-src="assets/video/c5-tijeras.mp4"></video>
+          <span class="arc-spine"><b>05</b><i data-i18n="c5.name">Tijeras</i></span>
+        </button>
+      </div>
+      <div class="arc-info">
+        <div class="arc-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="arc-copy is-on">
+          <p class="arc-n"><b>01</b><span>/ 05</span></p>
           <h3 data-i18n="c1.name">Piernas largas a 45°</h3>
-          <p class="step-orig">Gambe tese a 45°</p>
-          <p class="step-d" data-i18n="c1.desc">Las piernas se sostienen largas en las correas mientras el abdomen mantiene la pelvis y la zona lumbar quietas sobre el carro.</p>
-          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c1.works">Core profundo · Estabilidad lumbar</b></p>
-        </li>
-        <li class="step" data-clip="c2-rana" data-orig="Rana">
-          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/c2-rana.jpg" data-src="assets/video/c2-rana.mp4"></video>
-          <span class="step-n">02</span>
+          <p class="arc-orig">Gambe tese a 45°</p>
+          <p class="arc-d" data-i18n="c1.desc">Las piernas se sostienen largas en las correas mientras el abdomen mantiene la pelvis y la zona lumbar quietas sobre el carro.</p>
+          <p class="arc-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c1.works">Core profundo · Estabilidad lumbar</b></p>
+        </div>
+        <div class="arc-copy">
+          <p class="arc-n"><b>02</b><span>/ 05</span></p>
           <h3 data-i18n="c2.name">Rana</h3>
-          <p class="step-orig">Rana</p>
-          <p class="step-d" data-i18n="c2.desc">Rodillas abiertas y talones juntos: las piernas se doblan y se extienden en diagonal contra la resistencia de los resortes.</p>
-          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c2.works">Aductores · Glúteos</b></p>
-        </li>
-        <li class="step" data-clip="c3-rana-alta" data-orig="Rana verso l’alto">
-          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/c3-rana-alta.jpg" data-src="assets/video/c3-rana-alta.mp4"></video>
-          <span class="step-n">03</span>
+          <p class="arc-orig">Rana</p>
+          <p class="arc-d" data-i18n="c2.desc">Rodillas abiertas y talones juntos: las piernas se doblan y se extienden en diagonal contra la resistencia de los resortes.</p>
+          <p class="arc-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c2.works">Aductores · Glúteos</b></p>
+        </div>
+        <div class="arc-copy">
+          <p class="arc-n"><b>03</b><span>/ 05</span></p>
           <h3 data-i18n="c3.name">Rana hacia arriba</h3>
-          <p class="step-orig">Rana verso l’alto</p>
-          <p class="step-d" data-i18n="c3.desc">La misma base de la rana, pero la extensión sube más alto para trabajar la parte posterior de la pierna con control.</p>
-          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c3.works">Isquiotibiales · Control</b></p>
-        </li>
-        <li class="step" data-clip="c4-circulos" data-orig="Cerchi con le gambe">
-          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/c4-circulos.jpg" data-src="assets/video/c4-circulos.mp4"></video>
-          <span class="step-n">04</span>
+          <p class="arc-orig">Rana verso l’alto</p>
+          <p class="arc-d" data-i18n="c3.desc">La misma base de la rana, pero la extensión sube más alto para trabajar la parte posterior de la pierna con control.</p>
+          <p class="arc-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c3.works">Isquiotibiales · Control</b></p>
+        </div>
+        <div class="arc-copy">
+          <p class="arc-n"><b>04</b><span>/ 05</span></p>
           <h3 data-i18n="c4.name">Círculos de piernas</h3>
-          <p class="step-orig">Cerchi con le gambe</p>
-          <p class="step-d" data-i18n="c4.desc">Las piernas suben, se abren, bajan y se cierran dibujando un círculo, sin que la pelvis se mueva.</p>
-          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c4.works">Movilidad de cadera · Core</b></p>
-        </li>
-        <li class="step" data-clip="c5-tijeras" data-orig="Forbici">
-          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/c5-tijeras.jpg" data-src="assets/video/c5-tijeras.mp4"></video>
-          <span class="step-n">05</span>
+          <p class="arc-orig">Cerchi con le gambe</p>
+          <p class="arc-d" data-i18n="c4.desc">Las piernas suben, se abren, bajan y se cierran dibujando un círculo, sin que la pelvis se mueva.</p>
+          <p class="arc-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c4.works">Movilidad de cadera · Core</b></p>
+        </div>
+        <div class="arc-copy">
+          <p class="arc-n"><b>05</b><span>/ 05</span></p>
           <h3 data-i18n="c5.name">Tijeras</h3>
-          <p class="step-orig">Forbici</p>
-          <p class="step-d" data-i18n="c5.desc">Una pierna sube mientras la otra baja, alternando con ritmo y sin perder la alineación.</p>
-          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c5.works">Coordinación · Abdomen</b></p>
-        </li>
-      </ol>
+          <p class="arc-orig">Forbici</p>
+          <p class="arc-d" data-i18n="c5.desc">Una pierna sube mientras la otra baja, alternando con ritmo y sin perder la alineación.</p>
+          <p class="arc-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="c5.works">Coordinación · Abdomen</b></p>
+        </div>
+        <div class="arc-ctrl">
+          <button class="round" id="arcPrev" aria-label="Anterior" data-i18n-aria-label="viewer.prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="round" id="arcNext" aria-label="Siguiente" data-i18n-aria-label="viewer.next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CREDENCIALES -->
+<!-- CREDENCIALES: RUEDA EN ARCO -->
 <section class="cred" id="credenciales">
-  <div class="wrap">
-    <div class="cred-head">
+  <div class="cred-sticky">
+    <div class="wrap cred-top">
       <div>
-        <p class="kicker dark rv" data-i18n="cred.kicker">Formación verificable</p>
-        <h2 class="h2 rv" data-i18n-html="cred.title">Credenciales <em>reales,</em> tal como fueron emitidas.</h2>
+        <p class="kicker dark" data-i18n="cred.kicker">Formación verificable</p>
+        <h2 class="h2 wr" data-i18n-html="cred.title">Credenciales <em>reales,</em> tal como fueron emitidas.</h2>
       </div>
-      <dl class="stats rv">
+      <dl class="stats">
         <div><dd data-count="2005">2005</dd><dt data-i18n="cred.s1">Docente desde</dt></div>
         <div><dd data-count="11">11</dd><dt data-i18n="cred.s2">Credenciales</dt></div>
         <div><dd>CONI</dd><dt data-i18n="cred.s3">Reconocimiento vía CSEN</dt></div>
       </dl>
     </div>
-  </div>
-
-  <div class="shelf-wrap rv">
-    <div class="shelf" id="shelf" tabindex="0">
-      <button class="cert" data-i="0"><span class="paper"><img src="assets/img/certificados/thumb/c0.webp" alt="Certificado Allenamento al Femminile, World Fitness Academy y CSEN" loading="lazy"></span><b>Allenamento al Femminile</b><small>World Fitness Academy · CSEN · 2025</small></button>
-      <button class="cert" data-i="1"><span class="paper"><img src="assets/img/certificados/thumb/c1.webp" alt="Diploma europeo de Pilates ESWA" loading="lazy"></span><b>Pilates profesional</b><small>ESWA · EQF 3 · 2026</small></button>
-      <button class="cert" data-i="2"><span class="paper"><img src="assets/img/certificados/thumb/c2.webp" alt="Diploma europeo de Nutrición ESWA" loading="lazy"></span><b>Nutrición profesional</b><small>ESWA · EQF 3 · 2026</small></button>
-      <button class="cert" data-i="3"><span class="paper"><img src="assets/img/certificados/thumb/c3.webp" alt="Diploma europeo de Entrenadora Personal ESWA" loading="lazy"></span><b>Entrenadora Personal</b><small>ESWA · EQF 4 · 2026</small></button>
-      <button class="cert" data-i="5"><span class="paper"><img src="assets/img/certificados/thumb/c5.webp" alt="Diploma Nacional de Instructora de Pilates Nivel II" loading="lazy"></span><b>Instructora de Pilates Nivel II</b><small>Accademia Italiana Fitness · 2023</small></button>
-      <button class="cert" data-i="6"><span class="paper"><img src="assets/img/certificados/thumb/c6.webp" alt="Diploma Nacional de Entrenadora Personal Nivel II" loading="lazy"></span><b>Entrenadora Personal Nivel II</b><small>Accademia Italiana Fitness · 2024</small></button>
-      <button class="cert" data-i="8"><span class="paper"><img src="assets/img/certificados/thumb/c8.webp" alt="Credencial técnica de Pilates Nivel II" loading="lazy"></span><b>Tesserino técnico Pilates II</b><small>Accademia Fitness · OPES · 2023</small></button>
-      <button class="cert" data-i="7"><span class="paper"><img src="assets/img/certificados/thumb/c7.webp" alt="Credencial técnica AIF de Entrenadora Personal Nivel II" loading="lazy"></span><b>Credencial PT Nivel II</b><small>AIF · Italia · 2024</small></button>
-      <button class="cert" data-i="9"><span class="paper"><img src="assets/img/certificados/thumb/c9.webp" alt="Tesserino técnico Ara 2025" loading="lazy"></span><b>Tesserino técnico 2025</b><small>Pilates y gimnasia para la salud</small></button>
-      <button class="cert" data-i="4"><span class="paper"><img src="assets/img/certificados/thumb/c4.webp" alt="Carné oficial AIF de Personal Food Shopper" loading="lazy"></span><b>Personal Food Shopper</b><small>Carné oficial AIF · 2026</small></button>
-      <button class="cert" data-i="10"><span class="paper"><img src="assets/img/certificados/thumb/c10.webp" alt="Credencial profesional de Personal Food Shopper" loading="lazy"></span><b>Personal Food Shopper</b><small>Credencial profesional · 2026</small></button>
-    </div>
-  </div>
-  <div class="wrap shelf-foot">
-    <p class="hint" data-i18n="cred.hint">Toca un certificado para verlo completo.</p>
-    <div class="shelf-nav">
-      <button class="round" id="shelfPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="round" id="shelfNext" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="orbit" id="orbit">
+        <button class="cert" type="button" data-i="0" data-t="Allenamento al Femminile" data-s="World Fitness Academy · CSEN · 2025"><span class="paper"><img src="assets/img/certificados/thumb/c0.webp" alt="Certificado Allenamento al Femminile" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="1" data-t="Pilates profesional" data-s="ESWA · EQF 3 · 2026"><span class="paper"><img src="assets/img/certificados/thumb/c1.webp" alt="Diploma europeo de Pilates ESWA" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="2" data-t="Nutrición profesional" data-s="ESWA · EQF 3 · 2026"><span class="paper"><img src="assets/img/certificados/thumb/c2.webp" alt="Diploma europeo de Nutrición ESWA" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="3" data-t="Entrenadora Personal" data-s="ESWA · EQF 4 · 2026"><span class="paper"><img src="assets/img/certificados/thumb/c3.webp" alt="Diploma europeo de Entrenadora Personal ESWA" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="5" data-t="Instructora de Pilates Nivel II" data-s="Accademia Italiana Fitness · 2023"><span class="paper"><img src="assets/img/certificados/thumb/c5.webp" alt="Diploma Nacional de Instructora de Pilates Nivel II" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="6" data-t="Entrenadora Personal Nivel II" data-s="Accademia Italiana Fitness · 2024"><span class="paper"><img src="assets/img/certificados/thumb/c6.webp" alt="Diploma Nacional de Entrenadora Personal Nivel II" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="8" data-t="Tesserino técnico Pilates II" data-s="Accademia Fitness · OPES · 2023"><span class="paper"><img src="assets/img/certificados/thumb/c8.webp" alt="Credencial técnica de Pilates Nivel II" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="7" data-t="Credencial PT Nivel II" data-s="AIF · Italia · 2024"><span class="paper"><img src="assets/img/certificados/thumb/c7.webp" alt="Credencial técnica AIF de Entrenadora Personal Nivel II" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="9" data-t="Tesserino técnico 2025" data-s="Pilates y gimnasia para la salud"><span class="paper"><img src="assets/img/certificados/thumb/c9.webp" alt="Tesserino técnico Ara 2025" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="4" data-t="Personal Food Shopper" data-s="Carné oficial AIF · 2026"><span class="paper"><img src="assets/img/certificados/thumb/c4.webp" alt="Carné oficial AIF de Personal Food Shopper" loading="lazy"></span></button>
+        <button class="cert" type="button" data-i="10" data-t="Personal Food Shopper" data-s="Credencial profesional · 2026"><span class="paper"><img src="assets/img/certificados/thumb/c10.webp" alt="Credencial profesional de Personal Food Shopper" loading="lazy"></span></button>
+      <div class="orbit-cap"><b id="credTitle">Allenamento al Femminile</b><small id="credSub">World Fitness Academy · CSEN · 2025</small><span class="hint" data-i18n="cred.hint">Toca un certificado para verlo completo.</span></div>
     </div>
   </div>
 </section>
 
-<!-- SOBRE ARA -->
+<!-- SOBRE ARA: TEXTO QUE SE ILUMINA -->
 <section class="sobre" id="sobre">
   <div class="wrap sobre-grid">
-    <div>
-      <p class="kicker rv" data-i18n="sobre.kicker">Sobre Ara</p>
-      <p class="sobre-quote rv" data-i18n-html="sobre.quote">Enseño a moverte <em>mejor</em>, no solo a moverte más.</p>
-      <p class="sobre-sign rv">Aranirca Marcano</p>
+    <div class="sobre-left">
+      <p class="kicker" data-i18n="sobre.kicker">Sobre Ara</p>
+      <p class="sobre-quote lit" data-i18n-html="sobre.quote">Enseño a moverte <em>mejor</em>, no solo a moverte más.</p>
+      <p class="sobre-sign">Aranirca Marcano</p>
     </div>
     <div>
-      <p class="sobre-text rv" data-i18n-html="cert.infobox"><strong>Profesora egresada de la Universidad de Educación Física y Deporte</strong>, con trayectoria profesional desde 2005. Certificada internacionalmente en Italia — CSEN, reconocido por el CONI (Comité Olímpico Nacional Italiano), y World Fitness Academy.</p>
+      <p class="sobre-text lit" data-i18n-html="cert.infobox"><strong>Profesora egresada de la Universidad de Educación Física y Deporte</strong>, con trayectoria profesional desde 2005. Certificada internacionalmente en Italia — CSEN, reconocido por el CONI (Comité Olímpico Nacional Italiano), y World Fitness Academy.</p>
       <ul class="facts">
-        <li class="rv"><span>01</span><p data-i18n="sobre.f1">Universidad de Educación Física y Deporte</p></li>
-        <li class="rv"><span>02</span><p data-i18n="sobre.f2">Trayectoria profesional desde 2005</p></li>
-        <li class="rv"><span>03</span><p data-i18n="sobre.f3">CSEN, reconocido por el CONI (Comité Olímpico Nacional Italiano)</p></li>
-        <li class="rv"><span>04</span><p data-i18n="sobre.f4">World Fitness Academy · Accademia Italiana Fitness · ESWA</p></li>
+        <li><span>01</span><p data-i18n="sobre.f1">Universidad de Educación Física y Deporte</p></li>
+        <li><span>02</span><p data-i18n="sobre.f2">Trayectoria profesional desde 2005</p></li>
+        <li><span>03</span><p data-i18n="sobre.f3">CSEN, reconocido por el CONI (Comité Olímpico Nacional Italiano)</p></li>
+        <li><span>04</span><p data-i18n="sobre.f4">World Fitness Academy · Accademia Italiana Fitness · ESWA</p></li>
       </ul>
     </div>
   </div>
@@ -239,12 +243,12 @@
 <section class="planes" id="planes">
   <div class="wrap">
     <div class="sec-head light">
-      <p class="kicker rv" data-i18n="planes.kicker">Planes</p>
-      <h2 class="h2 rv" data-i18n-html="planes.title">Elige cómo <em>empezar.</em></h2>
-      <p class="sec-lead rv" data-i18n="planes_home.subtitle">Cada plan está diseñado para adaptarse a tu nivel y objetivos. Agregá el que te interese a tu consulta.</p>
+      <p class="kicker" data-i18n="planes.kicker">Planes</p>
+      <h2 class="h2 wr" data-i18n-html="planes.title">Elige cómo <em>empezar.</em></h2>
+      <p class="sec-lead" data-i18n="planes_home.subtitle">Cada plan está diseñado para adaptarse a tu nivel y objetivos. Agregá el que te interese a tu consulta.</p>
     </div>
     <div class="plan-grid">
-      <article class="plan rv">
+      <article class="plan">
         <p class="plan-n">I</p>
         <h3 data-i18n="plan.principiante.name">PRINCIPIANTE</h3>
         <p class="plan-sub" data-i18n="plan.principiante.subtitle">Comienza tu viaje</p>
@@ -260,7 +264,7 @@
           <a class="plan-more" href="planes.html#detalle-principiante" data-i18n="common.ver_plan_completo">Ver plan completo →</a>
         </div>
       </article>
-      <article class="plan plan-star rv">
+      <article class="plan plan-star">
         <p class="plan-badge" data-i18n="plan.intermedio.badge">MÁS POPULAR</p>
         <p class="plan-n">II</p>
         <h3 data-i18n="plan.intermedio.name">INTERMEDIO</h3>
@@ -278,7 +282,7 @@
           <a class="plan-more" href="planes.html#detalle-intermedio" data-i18n="common.ver_plan_completo">Ver plan completo →</a>
         </div>
       </article>
-      <article class="plan rv">
+      <article class="plan">
         <p class="plan-n">III</p>
         <h3 data-i18n="plan.avanzado.name">AVANZADO</h3>
         <p class="plan-sub" data-i18n="plan.avanzado.subtitle">Transformación completa</p>
@@ -300,24 +304,39 @@
   </div>
 </section>
 
+<!-- FRANJA EN MOVIMIENTO -->
+<div class="marq" aria-hidden="true">
+  <div class="marq-in" id="marq">
+    <span data-i18n-html="marq.text">Pilates <em>·</em> Respiración <em>·</em> Nutrición <em>·</em> Movimiento <em>·</em> </span><span data-i18n-html="marq.text">Pilates <em>·</em> Respiración <em>·</em> Nutrición <em>·</em> Movimiento <em>·</em> </span><span data-i18n-html="marq.text">Pilates <em>·</em> Respiración <em>·</em> Nutrición <em>·</em> Movimiento <em>·</em> </span>
+  </div>
+</div>
+
 <!-- CONTACTO -->
 <section class="contacto" id="contacto">
   <div class="wrap">
-    <p class="kicker dark rv" data-i18n="contacto.kicker">Contacto</p>
-    <h2 class="contacto-big rv" data-i18n-html="contacto.big">Tu próxima clase empieza con <em>una respiración.</em></h2>
+    <div class="contacto-top">
+      <div>
+        <p class="kicker dark" data-i18n="contacto.kicker">Contacto</p>
+        <h2 class="contacto-big wr" data-i18n-html="contacto.big">Tu próxima clase empieza con <em>una respiración.</em></h2>
+      </div>
+      <a class="badge" href="https://wa.me/393891131525" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg class="badge-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#bp" textLength="486" lengthAdjust="spacing" data-i18n="contacto.badge">Reserva tu clase · Escríbeme · Reserva tu clase · Escríbeme ·</textPath></text></svg>
+        <span class="badge-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
+      </a>
+    </div>
     <div class="contacto-grid">
-      <div class="avail rv">
+      <div class="avail">
         <h3 data-i18n="horarios.title">Disponibilidad</h3>
         <p data-i18n="horarios.p1">Las clases en vivo se adaptan a tu zona horaria. Sesiones 3-4 veces por semana a tu medida.</p>
         <p data-i18n="horarios.p2_presencial">¿Estás en Italia? También podemos coordinar sesiones presenciales.</p>
       </div>
       <div class="contact-links">
-        <a class="clink rv" href="https://wa.me/393891131525" target="_blank" rel="noopener">
+        <a class="clink" href="https://wa.me/393891131525" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.6z"/><path d="M9 8.8c.3 2.6 2.4 4.9 5.2 5.4l1.1-1.2-1.7-.9-.8.6c-.9-.4-1.7-1.2-2.1-2.1l.6-.8-.9-1.7z"/></svg>
           <span><b data-i18n="contacto.whatsapp_title">WhatsApp</b><small>+39 389 1131525</small></span>
           <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
         </a>
-        <a class="clink rv" href="mailto:aranircamar1@gmail.com">
+        <a class="clink" href="mailto:aranircamar1@gmail.com">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
           <span><b data-i18n="contacto.email_title">Email</b><small>aranircamar1@gmail.com</small></span>
           <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
@@ -452,8 +471,8 @@
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/ara.js"></script>
-<script type="module" src="js/cart.js"></script>
+<script src="js/i18n.js?v=3"></script>
+<script src="js/ara.js?v=3"></script>
+<script type="module" src="js/cart.js?v=3"></script>
 </body>
 </html>
