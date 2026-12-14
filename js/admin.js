@@ -1,11 +1,5 @@
-// Ara Trainer · panel privado (acceso con Firebase Authentication)
-import { app, db } from './firebase-config.js';
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
-import { collection, onSnapshot, doc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+// Ara Trainer · panel privado (PHP + MySQL en Hostinger, sesión del servidor)
 import { EJERCICIOS_DB } from './ejercicios.js';
-
-// Solo estas cuentas pueden ver el panel (la misma lista va en las reglas de Firestore)
-const ADMIN_EMAILS = ['aranircamar1@gmail.com'];
 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -48,7 +42,7 @@ const planFromItems = c => {
   return it ? it.replace('plan-', '') : (['principiante', 'intermedio', 'avanzado'].includes(c.plan) ? c.plan : 'principiante');
 };
 const wantsNutrition = c => (c.items || []).some(i => i === 'servicio-nutricion' || i === 'plan-combinado');
-const dateOf = c => (c.createdAt && c.createdAt.toDate ? c.createdAt.toDate() : (c.createdAt instanceof Date ? c.createdAt : null));
+const dateOf = c => (c.createdAt instanceof Date ? c.createdAt : (typeof c.createdAt === 'number' && c.createdAt > 0 ? new Date(c.createdAt) : null));
 const fmtDate = d => d ? d.toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' }) + ' · ' + d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) : 'Sin fecha';
 
 /* ── dinero ── */
@@ -71,68 +65,70 @@ function calc(p) {
 let all = [];
 let filter = 'all', search = '';
 let current = null;
-let unsub = null;
 let demo = false;
+let CSRF = '';
+let poll = null;
+
+/* ── API del servidor ── */
+async function api(action, body) {
+  const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': CSRF }, body: JSON.stringify(body) } : {};
+  const r = await fetch('api/admin.php?a=' + action, { credentials: 'same-origin', cache: 'no-store', ...opt });
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (r.status === 401 && action !== 'login') { stopPoll(); show('login'); }
+  if (!r.ok || d.ok === false) { const err = new Error(d.error || ('Error ' + r.status)); err.status = r.status; throw err; }
+  if (d.csrf) CSRF = d.csrf;
+  return d;
+}
+async function loadList(first) {
+  const d = await api('list');
+  all = d.items || [];
+  if (current) { const fresh = all.find(c => c.id === current.id); if (fresh) current = fresh; }
+  render();
+  if (first) route();
+}
+function startPoll() { stopPoll(); poll = setInterval(() => { if (!document.hidden && !demo) loadList(false).catch(() => {}); }, 30000); }
+function stopPoll() { if (poll) clearInterval(poll); poll = null; }
+async function enter(email) {
+  $('#whoEmail').textContent = email || '';
+  show('list');
+  try { await loadList(true); startPoll(); } catch (err) { toast(err.message); }
+}
 
 /* ── acceso ── */
-const auth = getAuth(app);
-const isAdmin = u => !!u && ADMIN_EMAILS.includes((u.email || '').toLowerCase());
-
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#loginMsg'); msg.className = 'form-msg'; msg.textContent = '';
   const btn = $('#loginBtn'); btn.disabled = true; btn.textContent = 'Entrando…';
   try {
-    await setPersistence(auth, browserLocalPersistence);
-    await signInWithEmailAndPassword(auth, $('#loginEmail').value.trim(), $('#loginPass').value);
+    const d = await api('login', { email: $('#loginEmail').value.trim(), password: $('#loginPass').value });
+    $('#loginPass').value = '';
+    await enter(d.email);
   } catch (err) {
-    const c = err.code || '';
-    msg.textContent = /invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? 'Email o contraseña incorrectos.'
-      : /too-many-requests/.test(c) ? 'Demasiados intentos. Espera unos minutos y vuelve a probar.'
-      : /network/.test(c) ? 'Sin conexión. Revisa internet y vuelve a probar.'
-      : 'No se pudo entrar (' + c + ').';
+    msg.textContent = err.status ? err.message : 'Sin conexión. Revisa internet y vuelve a probar.';
   } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
 });
-$('#forgotBtn').addEventListener('click', async () => {
-  const msg = $('#loginMsg'); const email = $('#loginEmail').value.trim();
-  if (!email) { msg.className = 'form-msg'; msg.textContent = 'Escribe tu email arriba y vuelve a tocar el enlace.'; return; }
-  try { await sendPasswordResetEmail(auth, email); msg.className = 'form-msg ok'; msg.textContent = 'Te enviamos un email para crear una contraseña nueva.'; }
-  catch (err) { msg.className = 'form-msg'; msg.textContent = 'No se pudo enviar el email (' + (err.code || 'error') + ').'; }
+$('#forgotBtn').addEventListener('click', () => {
+  const msg = $('#loginMsg'); msg.className = 'form-msg ok';
+  msg.textContent = 'La contraseña se cambia desde la página setup.php con la clave de instalación guardada en el servidor.';
 });
-$('#logoutBtn').addEventListener('click', async () => { if (unsub) unsub(); if (!demo) await signOut(auth); location.href = 'admin-panel.html'; });
+$('#logoutBtn').addEventListener('click', async () => {
+  stopPoll();
+  if (!demo) { try { await api('logout', {}); } catch (e) {} }
+  location.href = 'admin-panel.html';
+});
 
 function startDemo() {
   demo = true;
   const now = Date.now();
   all = [
-    { id: 'd1', consultationId: 'CONS-DEMO-1', items: ['plan-intermedio', 'servicio-nutricion'], presencial: false, note: 'Prefiero horario de tarde.', language: 'es', dias: '3', duracion: '45', ejercicios: 'reformer', objetivo: 'posture', peso: '64', altura: '165', notasPersonalizacion: 'Molestia leve en zona lumbar.', clientMessage: 'Hola Ara! Vi tu página y me interesa consultar por:\n\n*Mi Interés:*\nPlan Intermedio\n3 días/semana - 45 min sesión', status: 'pending', createdAt: new Date(now - 3600e3) },
-    { id: 'd2', consultationId: 'CONS-DEMO-2', items: ['plan-principiante'], presencial: true, note: '', language: 'it', dias: '2', duracion: '60', ejercicios: 'mat', objetivo: 'general', peso: '71', altura: '170', status: 'in_progress', createdAt: new Date(now - 86400e3 * 2) },
-    { id: 'd3', consultationId: 'CONS-DEMO-3', items: ['plan-avanzado'], presencial: false, note: '', language: 'es', dias: '4', duracion: '60', ejercicios: 'mixto', objetivo: 'strength', peso: '58', altura: '160', status: 'completed', createdAt: new Date(now - 86400e3 * 6), proposal: { name: 'Lucía', rate: 45 } },
+    { id: 'd1', consultationId: 'CONS-DEMO-1', items: ['plan-intermedio', 'servicio-nutricion'], presencial: false, note: 'Prefiero horario de tarde.', language: 'es', dias: '3', duracion: '45', ejercicios: 'reformer', objetivo: 'posture', peso: '64', altura: '165', notasPersonalizacion: 'Molestia leve en zona lumbar.', clientMessage: 'Hola Ara! Vi tu página y me interesa consultar por:\n\n*Mi Interés:*\nPlan Intermedio\n3 días/semana - 45 min sesión', status: 'pending', createdAt: now - 3600e3 },
+    { id: 'd2', consultationId: 'CONS-DEMO-2', items: ['plan-principiante'], presencial: true, note: '', language: 'it', dias: '2', duracion: '60', ejercicios: 'mat', objetivo: 'general', peso: '71', altura: '170', status: 'in_progress', createdAt: now - 86400e3 * 2 },
+    { id: 'd3', consultationId: 'CONS-DEMO-3', items: ['plan-avanzado'], presencial: false, note: '', language: 'es', dias: '4', duracion: '60', ejercicios: 'mixto', objetivo: 'strength', peso: '58', altura: '160', status: 'completed', createdAt: now - 86400e3 * 6, proposal: { name: 'Lucía', rate: 45 } },
   ];
-  $('#whoEmail').textContent = 'modo demo (local)';
-  render(); route();
+  $('#whoEmail').textContent = 'modo demo (sin servidor)';
+  show('list'); render(); route();
 }
 
-onAuthStateChanged(auth, user => {
-  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('demo');
-  if (local) { startDemo(); return; }
-  if (!user) { if (unsub) unsub(); show('login'); return; }
-  if (!isAdmin(user)) {
-    $('#loginMsg').textContent = 'Esta cuenta no tiene acceso al panel.';
-    signOut(auth); show('login'); return;
-  }
-  $('#whoEmail').textContent = user.email;
-  show('list');
-  if (unsub) unsub();
-  unsub = onSnapshot(collection(db, 'consultations'), snap => {
-    all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    render();
-    if (current) { const fresh = all.find(c => c.id === current.id); if (fresh) current = fresh; }
-    if (!render._routed) { render._routed = true; route(); }
-  }, err => {
-    toast('No se pudieron leer las consultas: ' + (err.code || err.message));
-  });
-});
 
 /* ── lista ── */
 function render() {
@@ -247,22 +243,23 @@ weekBtns.forEach(b => b.addEventListener('click', () => { b.classList.toggle('is
 async function save(extra = {}) {
   if (!current) return;
   const proposal = readProposal();
-  const data = { proposal, ...extra, updatedAt: serverTimestamp() };
   if (demo) { Object.assign(current, { proposal, ...extra }); render(); return; }
-  await updateDoc(doc(db, 'consultations', current.id), data);
+  await api('save', { id: current.id, proposal, ...extra });
+  Object.assign(current, { proposal, ...extra });
+  render();
 }
 $('#saveBtn').addEventListener('click', async () => {
   try { await save(current.status === 'completed' ? {} : { status: 'in_progress' }); $('#dStatus').value = current.status === 'completed' ? 'completed' : 'in_progress'; toast('Propuesta guardada'); }
-  catch (err) { $('#propMsg').textContent = 'No se pudo guardar: ' + (err.code || err.message); }
+  catch (err) { $('#propMsg').textContent = 'No se pudo guardar: ' + err.message; }
 });
 $('#dStatus').addEventListener('change', async e => {
   const v = e.target.value;
   try {
-    if (!demo) await updateDoc(doc(db, 'consultations', current.id), { status: v, updatedAt: serverTimestamp() });
-    else { current.status = v; render(); }
+    if (!demo) await api('save', { id: current.id, status: v });
+    current.status = v; render();
     $('#dStatusPill').className = 'pill ' + v; $('#dStatusPill').textContent = STATUS[v];
     toast('Estado: ' + STATUS[v]);
-  } catch (err) { toast('No se pudo cambiar el estado: ' + (err.code || err.message)); }
+  } catch (err) { toast('No se pudo cambiar el estado: ' + err.message); }
 });
 
 /* ── PDF ── */
@@ -450,10 +447,10 @@ $('#pdfBtn').addEventListener('click', async () => {
     await loadIcons();
     const langs = F.lang.value === 'both' ? ['es', 'it'] : [F.lang.value === 'it' ? 'it' : 'es'];
     for (const l of langs) { const pdf = await buildPDF(l); pdf.save(fileName(l)); await new Promise(r => setTimeout(r, 400)); }
-    await save({ status: 'completed', pdfGeneratedAt: demo ? new Date() : serverTimestamp() });
+    await save({ status: 'completed' });
     $('#dStatus').value = 'completed'; $('#dStatusPill').className = 'pill completed'; $('#dStatusPill').textContent = STATUS.completed;
     toast((langs.length > 1 ? 'PDF en español e italiano descargados' : 'PDF descargado') + ' · consulta marcada como enviada');
-  } catch (err) { $('#propMsg').textContent = 'No se pudo generar el PDF: ' + (err.code || err.message); }
+  } catch (err) { $('#propMsg').textContent = 'No se pudo generar el PDF o guardar: ' + err.message; }
   finally { btn.disabled = false; }
 });
 $('#previewBtn').addEventListener('click', async () => {
@@ -467,4 +464,20 @@ $('#previewBtn').addEventListener('click', async () => {
 });
 window.__buildPDF = async l => { await loadIcons(); return buildPDF(l); };
 
-show('boot');
+
+(async function boot() {
+  show('boot');
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('demo');
+  if (local) { startDemo(); return; }
+  try {
+    const d = await api('me');
+    if (d.auth) enter(d.email);
+    else {
+      show('login');
+      if (d.setup) { const m = $('#loginMsg'); m.className = 'form-msg ok'; m.textContent = 'Todavía no hay acceso creado: ábrelo primero desde setup.php.'; }
+    }
+  } catch (err) {
+    show('login');
+    $('#loginMsg').textContent = err.message || 'No se pudo conectar con el servidor.';
+  }
+})();

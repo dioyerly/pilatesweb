@@ -1,17 +1,11 @@
-// Firebase functions (optional for now)
-let generateConsultationId = () => 'CONS-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9).toUpperCase();
-let saveConsultation = async () => { /* Firebase akan cargar después */ };
-
-// Cargar Firebase cuando esté listo
-(async () => {
-    try {
-        const firebase = await import('./firebase-config.js');
-        generateConsultationId = firebase.generateConsultationId;
-        saveConsultation = firebase.saveConsultation;
-    } catch (e) {
-        console.log('Firebase no disponible, el carrito funcionará offline');
-    }
-})();
+// Las consultas se guardan en el servidor propio (Hostinger: api/consulta.php)
+const generateConsultationId = () => 'CONS-' + Date.now() + '-' + Math.random().toString(36).slice(2, 11).toUpperCase();
+async function saveConsultation(data) {
+    const r = await fetch('api/consulta.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || ('HTTP ' + r.status));
+    return d.id;
+}
 
 // Catálogo de planes y servicios que se pueden agregar a la consulta
 const CATALOG = {
@@ -273,9 +267,9 @@ async function sendWhatsappWithPlanData(planPrincipal, planDias, planDuracion, p
                 notasPersonalizacion: planNotas,
                 clientMessage: publicMessage
             });
-            console.log('✅ Consulta guardada en Firebase:', consultationId);
-        } catch (firebaseError) {
-            console.error('❌ Error guardando en Firebase:', firebaseError);
+
+        } catch (saveError) {
+            console.error('No se pudo guardar la consulta en el servidor:', saveError);
         }
 
         // Abrir WhatsApp con mensaje público (sin datos sensibles)

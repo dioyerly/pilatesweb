@@ -1,0 +1,5 @@
+# Archivos que no se sirven por web
+<FilesMatch "^(config\.php|config\.sample\.php|render\.yaml|\.gitignore|README\.md)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(data|lib)/
