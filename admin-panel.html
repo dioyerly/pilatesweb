@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=3">
+<link rel="stylesheet" href="css/admin.css?v=4">
 </head>
 <body>
 
@@ -41,8 +41,12 @@
 <div class="app" id="viewApp" hidden>
   <header class="top">
     <a class="brand notranslate" translate="no" href="index.html" target="_blank" rel="noopener">ARA <span>TRAINER</span></a>
-    <span class="top-tag">Panel</span>
+    <nav class="top-nav" id="topNav">
+      <button type="button" data-go="list" class="is-on">Consultas</button>
+      <button type="button" data-go="settings">Ajustes</button>
+    </nav>
     <div class="top-right">
+      <button class="btn btn-sand btn-sm" id="newBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo presupuesto</span></button>
       <span class="who" id="whoEmail"></span>
       <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Cerrar sesión</button>
     </div>
@@ -52,7 +56,7 @@
   <main class="list-view" id="viewList">
     <div class="list-head">
       <div>
-        <p class="kicker">Consultas</p>
+        <p class="kicker">Consultas y presupuestos</p>
         <h2>Lo que <em>te pidieron.</em></h2>
       </div>
       <dl class="kpis">
@@ -72,7 +76,66 @@
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="searchInput" placeholder="Buscar por nombre, plan, objetivo o comentario"></label>
     </div>
     <div class="cards" id="cards"></div>
-    <p class="empty" id="emptyMsg" hidden>No hay consultas para mostrar.</p>
+    <div class="empty" id="emptyMsg" hidden><p>No hay consultas para mostrar.</p><button class="btn btn-dark btn-sm" type="button" data-new>Crear un presupuesto</button></div>
+  </main>
+
+  <!-- AJUSTES -->
+  <main class="list-view" id="viewSettings" hidden>
+    <div class="list-head">
+      <div>
+        <p class="kicker">Ajustes</p>
+        <h2>Tus <em>tarifas y datos.</em></h2>
+      </div>
+      <p class="muted small set-hint">Estos valores se usan en cada presupuesto nuevo. En cada propuesta los puedes cambiar igual.</p>
+    </div>
+    <form id="setForm" class="set-grid" novalidate>
+      <section class="panel">
+        <h3 class="set-h">Tarifas</h3>
+        <div class="grid2">
+          <label class="field"><span>Moneda</span><select name="currency"><option value="EUR">Euro (€)</option><option value="USD">Dólar (US$)</option><option value="ARS">Peso argentino (AR$)</option></select></label>
+          <label class="field"><span>Valor de tu hora</span><input type="number" name="rate" min="0" step="1"></label>
+          <label class="field"><span>Asesoría nutricional por mes</span><input type="number" name="nutrition" min="0" step="1"></label>
+          <label class="field"><span>Descuento habitual %</span><input type="number" name="discount" min="0" max="100" step="1"></label>
+        </div>
+        <div class="set-example" id="setExample"></div>
+      </section>
+      <section class="panel">
+        <h3 class="set-h">Propuesta</h3>
+        <div class="grid2">
+          <label class="field span2"><span>Idioma del PDF por defecto</span>
+            <select name="lang"><option value="auto">Según el idioma de la consulta</option><option value="es">Siempre español</option><option value="it">Siempre italiano</option><option value="both">Siempre los dos</option></select></label>
+          <label class="check span2"><input type="checkbox" name="routine"><span>Incluir la rutina de referencia por defecto</span></label>
+          <label class="field span2"><span>Texto de bienvenida (español)</span><textarea name="intro_es" rows="3" placeholder="Vacío = texto estándar"></textarea></label>
+          <label class="field span2"><span>Texto de bienvenida (italiano)</span><textarea name="intro_it" rows="3" placeholder="Vuoto = testo standard"></textarea></label>
+        </div>
+      </section>
+      <section class="panel">
+        <h3 class="set-h">Tus datos de contacto</h3>
+        <p class="muted small">Salen en el PDF y en los mensajes.</p>
+        <div class="grid2 mt-s">
+          <label class="field"><span>Firma</span><input type="text" name="signature"></label>
+          <label class="field"><span>WhatsApp</span><input type="text" name="whatsapp"></label>
+          <label class="field"><span>Email (las respuestas llegan acá)</span><input type="email" name="email"></label>
+          <label class="field"><span>Web</span><input type="text" name="web"></label>
+        </div>
+      </section>
+      <section class="panel">
+        <h3 class="set-h">Mensajes al enviar</h3>
+        <p class="muted small">Puedes usar {nombre}, {total}, {whatsapp} y {firma}.</p>
+        <div class="tabs mt-s" role="tablist"><button type="button" class="tab is-on" data-tl="es">Español</button><button type="button" class="tab" data-tl="it">Italiano</button></div>
+        <div class="tl" data-tl="es">
+          <label class="field"><span>Asunto del email</span><input type="text" name="mail_subject_es"></label>
+          <label class="field mt-s"><span>Texto del email</span><textarea name="mail_body_es" rows="7"></textarea></label>
+          <label class="field mt-s"><span>Mensaje de WhatsApp</span><textarea name="wa_es" rows="3"></textarea></label>
+        </div>
+        <div class="tl" data-tl="it" hidden>
+          <label class="field"><span>Oggetto dell'email</span><input type="text" name="mail_subject_it"></label>
+          <label class="field mt-s"><span>Testo dell'email</span><textarea name="mail_body_it" rows="7"></textarea></label>
+          <label class="field mt-s"><span>Messaggio WhatsApp</span><textarea name="wa_it" rows="3"></textarea></label>
+        </div>
+      </section>
+      <div class="set-actions"><p class="form-msg" id="setMsg"></p><button class="btn btn-dark" type="submit">Guardar ajustes</button></div>
+    </form>
   </main>
 
   <!-- DETALLE -->
@@ -104,6 +167,7 @@
         </div>
       </section>
 
+      <div class="col-r">
       <!-- propuesta -->
       <section class="panel prop">
         <p class="kicker">Propuesta</p>
@@ -111,6 +175,8 @@
 
         <div class="grid2">
           <label class="field"><span>Nombre del cliente</span><input type="text" id="fName" placeholder="Opcional, aparece en el PDF"></label>
+          <label class="field"><span>WhatsApp del cliente</span><input type="tel" id="fPhone" placeholder="+39 …"></label>
+          <label class="field"><span>Email del cliente</span><input type="email" id="fEmail" placeholder="nombre@email.com"></label>
           <label class="field"><span>Idioma del PDF</span>
             <select id="fLang"><option value="es">Español</option><option value="it">Italiano</option><option value="both">Ambos idiomas (2 PDF)</option></select>
           </label>
@@ -171,13 +237,64 @@
           <button class="btn btn-dark" type="button" id="pdfBtn">Descargar PDF</button>
         </div>
       </section>
+
+      <!-- enviar -->
+      <section class="panel send">
+        <p class="kicker">Enviar</p>
+        <h2>Mándale la <em>propuesta.</em></h2>
+        <p class="muted small">Se envía el PDF con los datos de arriba, en el idioma elegido. Si eliges los dos idiomas, van los dos PDF.</p>
+        <div class="send-grid">
+          <div class="send-box">
+            <h3 class="set-h">Por email</h3>
+            <label class="field"><span>Para</span><input type="email" id="mTo" placeholder="email del cliente"></label>
+            <label class="field mt-s"><span>Asunto</span><input type="text" id="mSubject"></label>
+            <label class="field mt-s"><span>Mensaje</span><textarea id="mBody" rows="7"></textarea></label>
+            <p class="muted small mt-s">Sale desde el servidor de la web con el PDF adjunto. Si el cliente responde, te llega a tu email. La primera vez puede caer en spam: avísale.</p>
+            <button class="btn btn-dark mt-s" type="button" id="mailBtn">Enviar por email</button>
+          </div>
+          <div class="send-box">
+            <h3 class="set-h">Por WhatsApp</h3>
+            <label class="field"><span>Número</span><input type="tel" id="wTo" placeholder="+39 …"></label>
+            <label class="field mt-s"><span>Mensaje</span><textarea id="wBody" rows="5"></textarea></label>
+            <p class="muted small mt-s">En el celular se abre WhatsApp con el PDF listo para mandar. En la computadora se descarga el PDF y se abre el chat: adjúntalo con el clip.</p>
+            <button class="btn btn-wa mt-s" type="button" id="waBtn">Enviar por WhatsApp</button>
+          </div>
+        </div>
+        <div class="sent" id="sentWrap" hidden><p class="label">Envíos</p><ul id="sentList"></ul></div>
+        <p class="form-msg" id="sendMsg" role="status"></p>
+        <div class="danger">
+          <button class="link danger-link" type="button" id="delBtn">Eliminar esta consulta</button>
+          <span id="delConfirm" hidden>¿Seguro? No se puede deshacer. <button class="btn btn-ghost btn-sm" type="button" id="delYes">Sí, eliminar</button> <button class="link" type="button" id="delNo">Cancelar</button></span>
+        </div>
+      </section>
+      </div>
     </div>
   </main>
+</div>
+
+<!-- NUEVO PRESUPUESTO -->
+<div class="modal" id="newModal" hidden>
+  <form class="modal-box panel" id="newForm" novalidate>
+    <p class="kicker">Nuevo presupuesto</p>
+    <h2>Sin consulta, <em>desde cero.</em></h2>
+    <div class="grid2 mt-s">
+      <label class="field span2"><span>Nombre del cliente</span><input type="text" id="nName" required maxlength="120"></label>
+      <label class="field"><span>WhatsApp</span><input type="tel" id="nPhone" placeholder="+39 …"></label>
+      <label class="field"><span>Email</span><input type="email" id="nEmail"></label>
+      <label class="field span2"><span>Idioma</span><select id="nLang"><option value="es">Español</option><option value="it">Italiano</option></select></label>
+      <label class="field span2"><span>Nota interna (opcional)</span><textarea id="nNote" rows="2" placeholder="Qué te pidió, de dónde viene…"></textarea></label>
+    </div>
+    <p class="form-msg" id="newMsg"></p>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" id="newCancel">Cancelar</button>
+      <button class="btn btn-dark" type="submit" id="newOk">Crear y armar propuesta</button>
+    </div>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script type="module" src="js/admin.js?v=3"></script>
+<script type="module" src="js/admin.js?v=4"></script>
 </body>
 </html>

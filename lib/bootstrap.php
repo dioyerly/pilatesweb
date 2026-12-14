@@ -36,8 +36,8 @@ function json_out(array $d, int $code = 200): never {
     echo json_encode($d, JSON_UNESCAPED_UNICODE);
     exit;
 }
-function json_in(): array {
-    $raw = file_get_contents('php://input', false, null, 0, 64000);
+function json_in(int $max = 64000): array {
+    $raw = file_get_contents('php://input', false, null, 0, $max);
     $d = json_decode((string)$raw, true);
     return is_array($d) ? $d : [];
 }
