@@ -305,9 +305,10 @@ const TX = {
   },
 };
 
-async function buildPDF() {
+async function buildPDF(forceLang) {
   if (!window.jspdf) throw new Error('No se cargó el generador de PDF');
-  const p = readProposal(); const q = calc(p); const L = TX[p.lang] || TX.es; const lang = p.lang;
+  const p = readProposal(); const q = calc(p);
+  const lang = forceLang || (p.lang === 'it' ? 'it' : 'es'); const L = TX[lang];
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
   const W = 210, H = 297, M = 18, CW = W - M * 2;
@@ -438,20 +439,20 @@ async function buildPDF() {
   }
   return pdf;
 }
-function fileName() {
+function fileName(lang) {
   const p = readProposal();
   const who = (p.name || 'cliente').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
-  return `Ara-Trainer-propuesta-${who}-${new Date().toISOString().slice(0, 10)}.pdf`;
+  return `Ara-Trainer-${lang === 'it' ? 'proposta' : 'propuesta'}-${who}-${new Date().toISOString().slice(0, 10)}-${lang.toUpperCase()}.pdf`;
 }
 $('#pdfBtn').addEventListener('click', async () => {
   const btn = $('#pdfBtn'); btn.disabled = true; $('#propMsg').textContent = '';
   try {
     await loadIcons();
-    const pdf = await buildPDF();
-    pdf.save(fileName());
+    const langs = F.lang.value === 'both' ? ['es', 'it'] : [F.lang.value === 'it' ? 'it' : 'es'];
+    for (const l of langs) { const pdf = await buildPDF(l); pdf.save(fileName(l)); await new Promise(r => setTimeout(r, 400)); }
     await save({ status: 'completed', pdfGeneratedAt: demo ? new Date() : serverTimestamp() });
     $('#dStatus').value = 'completed'; $('#dStatusPill').className = 'pill completed'; $('#dStatusPill').textContent = STATUS.completed;
-    toast('PDF descargado y consulta marcada como enviada');
+    toast((langs.length > 1 ? 'PDF en español e italiano descargados' : 'PDF descargado') + ' · consulta marcada como enviada');
   } catch (err) { $('#propMsg').textContent = 'No se pudo generar el PDF: ' + (err.code || err.message); }
   finally { btn.disabled = false; }
 });
@@ -464,6 +465,6 @@ $('#previewBtn').addEventListener('click', async () => {
     if (w) w.location.href = url; else location.href = url;
   } catch (err) { if (w) w.close(); $('#propMsg').textContent = 'No se pudo generar la vista previa: ' + err.message; }
 });
-window.__buildPDF = async () => { await loadIcons(); return buildPDF(); };
+window.__buildPDF = async l => { await loadIcons(); return buildPDF(l); };
 
 show('boot');
