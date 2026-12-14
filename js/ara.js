@@ -371,3 +371,18 @@
     if (e.key === 'ArrowRight') show(vPos + 1);
   });
 })();
+
+/* el carrito flotante aparece al pasar el hero (en el celular tapaba los botones) */
+(() => {
+  const h = document.querySelector('.hero'); if (!h || !('IntersectionObserver' in window)) { document.body.classList.add('past-hero'); return; }
+  new IntersectionObserver(([e]) => document.body.classList.toggle('past-hero', !e.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe(h);
+})();
+
+/* en el celular el hero usa el video completo (horizontal) para que no quede recortado */
+(() => {
+  const v = document.querySelector('.arch-video');
+  if (!v || !matchMedia('(max-width:860px)').matches) return;
+  v.poster = 'assets/video/hero.jpg';
+  const src = v.querySelector('source'); if (src) src.src = 'assets/video/hero.mp4';
+  v.load(); const pr = v.play(); if (pr) pr.catch(() => {});
+})();
