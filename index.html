@@ -1,536 +1,491 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="meta.title_home">Ara Trainer | Pilates Online + Nutrición</title>
-    <link rel="stylesheet" href="css/style.css">
-    <!-- Firebase -->
-    <script type="module" src="js/firebase-config.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-i18n="meta.title_home">Ara Trainer | Pilates Online + Nutrición</title>
+<meta name="description" content="Pilates Reformer, Mat y asesoría nutricional con Aranirca Marcano. Clases personalizadas online y presenciales en Italia.">
+<meta name="theme-color" content="#151c17">
+<meta property="og:title" content="Ara Trainer · Pilates y Nutrición">
+<meta property="og:description" content="Clases personalizadas de Pilates y asesoría nutricional. Online para todo el mundo y presencial en Italia.">
+<meta property="og:image" content="assets/video/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ara.css">
+<link rel="preload" as="image" href="assets/video/hero-m.jpg">
+<script type="module" src="js/firebase-config.js"></script>
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav>
-        <div class="container">
-            <ul class="nav-links">
-                <li><a href="planes.html#planes-detalle" data-i18n="nav.planes">Planes</a></li>
-                <li><a href="planes.html#servicios-detalle" data-i18n="nav.servicios">Servicios</a></li>
-                <li><a href="planes.html#faq" data-i18n="nav.preguntas">Preguntas</a></li>
-                <li><a href="#certificados" data-i18n="nav.sobre_mi">Sobre Mí</a></li>
-                <li><a href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
-            </ul>
-            <div class="nav-right">
-                <div class="lang-switch">
-                    <button class="lang-btn" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="it">IT</button>
-                </div>
-                <button class="menu-toggle" data-i18n-aria-label="common.menu_aria" aria-label="Abrir menú">☰</button>
-            </div>
-        </div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#inicio" class="brand" aria-label="Ara Trainer">ARA <span>TRAINER</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#clase" data-i18n="nav.clase">La clase</a>
+      <a href="#credenciales" data-i18n="nav.credenciales">Credenciales</a>
+      <a href="#planes" data-i18n="nav.planes">Planes</a>
+      <a href="planes.html#servicios-detalle" data-i18n="nav.servicios">Servicios</a>
+      <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
     </nav>
+    <div class="nav-right">
+      <div class="lang">
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="it">IT</button>
+      </div>
+      <button class="btn btn-sm btn-sand js-open-cart" type="button"><span data-i18n="nav.consulta">Mi consulta</span></button>
+      <button class="burger" id="burger" aria-label="Abrir menú" data-i18n-aria-label="common.menu_aria" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="container">
-            <img src="assets/img/logo.png" alt="Ara Trainer" class="hero-logo">
+<main>
 
-            <p class="hero-tagline" data-i18n="hero.tagline">Transforma tu cuerpo y tu mente con Pilates personalizado + Asesoría Nutricional</p>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <p class="kicker rv" data-i18n="h.kicker">Pilates Reformer · Mat · Nutrición</p>
+      <h1 class="hero-title rv" data-i18n-html="h.title">Movimiento <em>con intención.</em></h1>
+      <p class="hero-lead rv" data-i18n="h.lead">Clases personalizadas de Pilates y asesoría nutricional con Aranirca Marcano, profesora de Educación Física desde 2005 y certificada en Italia. Online para todo el mundo y presencial en Italia.</p>
+      <div class="hero-cta rv">
+        <a href="#planes" class="btn btn-sand magnetic"><span data-i18n="h.cta1">Elegir mi plan</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a href="#clase" class="btn btn-line magnetic"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i18n="h.cta2">Ver una clase real</span></a>
+      </div>
+      <dl class="hero-meta rv">
+        <div><dt data-i18n="h.m1">Docente desde</dt><dd>2005</dd></div>
+        <div><dt data-i18n="h.m2">Credenciales</dt><dd>11</dd></div>
+        <div><dt data-i18n="h.m3">Online · Presencial</dt><dd>ES · IT</dd></div>
+      </dl>
+    </div>
 
-            <div class="cta-buttons cta-hero">
-                <a href="planes.html" class="btn btn-primary" data-i18n="hero.cta_planes">Ver Planes</a>
-                <a href="#contacto" class="btn btn-secondary" data-i18n="hero.cta_contact">Contactar</a>
-            </div>
+    <div class="hero-visual rv">
+      <div class="arch-outline" aria-hidden="true"></div>
+      <div class="arch">
+        <video class="arch-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-m.jpg">
+          <source src="assets/video/hero-m.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="breath" aria-hidden="true">
+        <span class="breath-ring"></span>
+        <span class="breath-word" id="breathWord" data-i18n="h.inhala">Inhala</span>
+      </div>
+    </div>
+  </div>
+  <a href="#banda" class="scroll-cue" aria-label="Bajar"><span data-i18n="h.scroll">Desliza</span><i></i></a>
+</section>
 
-            <div class="features">
-                <a href="planes.html#detalle-pilates" class="feature-card">
-                    <div class="feature-icon">🧘‍♀️</div>
-                    <h3 data-i18n="hero.feature1_title">Pilates Online</h3>
-                    <p data-i18n="hero.feature1_desc">Clases en vivo personalizadas, diseñadas para transformar tu cuerpo</p>
-                </a>
-                <a href="planes.html#detalle-nutricion" class="feature-card">
-                    <div class="feature-icon">🥗</div>
-                    <h3 data-i18n="hero.feature2_title">Asesoría Nutricional</h3>
-                    <p data-i18n="hero.feature2_desc">Planes personalizados para potenciar tus resultados</p>
-                </a>
-                <a href="planes.html#detalle-combinado" class="feature-card">
-                    <div class="feature-icon">✨</div>
-                    <h3 data-i18n="hero.feature3_title">Planes Combinados</h3>
-                    <p data-i18n="hero.feature3_desc">Pilates + Nutrición: la combinación perfecta</p>
-                </a>
-            </div>
+<!-- BANDA DE VIDEO QUE SE ABRE -->
+<section class="band" id="banda">
+  <div class="band-sticky">
+    <div class="band-media">
+      <video class="band-video" muted loop playsinline preload="none" poster="assets/video/hero.jpg" data-src="assets/video/hero.mp4"></video>
+      <div class="band-shade"></div>
+    </div>
+    <div class="band-copy wrap">
+      <p class="band-title" data-i18n-html="band.title">Cada clase es <em>una conversación</em> entre tu cuerpo y la técnica.</p>
+      <p class="band-cap" data-i18n="band.caption">Imágenes de una clase real de Pilates Reformer con Ara.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section class="disc" id="disciplinas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker dark rv" data-i18n="disc.kicker">Disciplinas</p>
+      <h2 class="h2 rv" data-i18n-html="disc.title">Cinco formas de <em>trabajar contigo.</em></h2>
+    </div>
+    <ul class="disc-row">
+      <li class="disc-item rv"><figure><svg class="disc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><img src="assets/img/iconos/pilates-mat.webp" alt="" loading="lazy" width="360" height="360"></figure><h3 data-i18n="disc.d1">Pilates Mat</h3><p data-i18n="disc.d1t">Fuerza profunda, sin impacto</p></li>
+      <li class="disc-item rv"><figure><svg class="disc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><img src="assets/img/iconos/respiracion.webp" alt="" loading="lazy" width="360" height="360"></figure><h3 data-i18n="disc.d2">Respiración</h3><p data-i18n="disc.d2t">La base de cada movimiento</p></li>
+      <li class="disc-item rv"><figure><svg class="disc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><img src="assets/img/iconos/nutricion.webp" alt="" loading="lazy" width="360" height="360"></figure><h3 data-i18n="disc.d3">Nutrición</h3><p data-i18n="disc.d3t">Hábitos que sostienen tus resultados</p></li>
+      <li class="disc-item rv"><figure><svg class="disc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><img src="assets/img/iconos/aro.webp" alt="" loading="lazy" width="360" height="360"></figure><h3 data-i18n="disc.d4">Pilates con aro</h3><p data-i18n="disc.d4t">Resistencia y control</p></li>
+      <li class="disc-item rv"><figure><svg class="disc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><img src="assets/img/iconos/fitball.webp" alt="" loading="lazy" width="360" height="360"></figure><h3 data-i18n="disc.d5">Fitball</h3><p data-i18n="disc.d5t">Equilibrio y core</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- LA CLASE: EJERCICIO POR EJERCICIO -->
+<section class="clase" id="clase">
+  <div class="wrap">
+    <div class="sec-head light">
+      <p class="kicker rv" data-i18n="clase.kicker">La clase, ejercicio por ejercicio</p>
+      <h2 class="h2 rv" data-i18n-html="clase.title">Así enseña <em>Ara.</em></h2>
+      <p class="sec-lead rv" data-i18n="clase.lead">Ocho momentos de una clase real de Pilates Reformer. Mira cómo corrige, guía la respiración y acompaña cada movimiento.</p>
+    </div>
+
+    <div class="clase-grid">
+      <div class="clase-stage" aria-hidden="true">
+        <div class="stage-frame">
+          <video class="stage-v is-on" muted loop playsinline preload="none"></video>
+          <video class="stage-v" muted loop playsinline preload="none"></video>
+          <div class="stage-num"><b id="stageNum">01</b><span>/ 08</span></div>
+          <div class="stage-orig" id="stageOrig">Respirazione</div>
         </div>
-    </section>
+        <div class="stage-rail"><i id="stageRail"></i></div>
+      </div>
 
-    <!-- PLANES -->
-    <section id="planes">
-        <div class="container">
-            <h2 data-i18n="planes_home.title">Elige Tu Plan</h2>
-            <p class="section-subtitle" data-i18n="planes_home.subtitle">Cada plan está diseñado para adaptarse a tu nivel y objetivos. Agregá el que te interese a tu consulta.</p>
+      <ol class="steps">
+        <li class="step" data-clip="ej1-respiracion" data-orig="Respirazione">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej1-respiracion.jpg" data-src="assets/video/ej1-respiracion.mp4"></video>
+          <span class="step-n">01</span>
+          <h3 data-i18n="ej1.name">Respiración</h3>
+          <p class="step-orig">Respirazione</p>
+          <p class="step-d" data-i18n="ej1.desc">Con las manos en la barra, la columna se curva vértebra a vértebra mientras la respiración marca el ritmo.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej1.works">Movilidad de columna · Respiración</b></p>
+          <blockquote data-i18n="ej1.cue">«Curva, curva, curva.»</blockquote>
+        </li>
+        <li class="step" data-clip="ej2-control" data-orig="Controllo del movimento">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej2-control.jpg" data-src="assets/video/ej2-control.mp4"></video>
+          <span class="step-n">02</span>
+          <h3 data-i18n="ej2.name">Control del movimiento</h3>
+          <p class="step-orig">Controllo del movimento</p>
+          <p class="step-d" data-i18n="ej2.desc">Recostada en el reformer, la pierna trabaja con la correa y Ara sostiene la alineación para que el movimiento sea preciso.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej2.works">Core · Estabilidad pélvica</b></p>
+          <blockquote data-i18n="ej2.cue">«Controlo esta pierna… controla el movimiento.»</blockquote>
+        </li>
+        <li class="step" data-clip="ej3-extension-pierna" data-orig="Estensione della gamba">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej3-extension-pierna.jpg" data-src="assets/video/ej3-extension-pierna.mp4"></video>
+          <span class="step-n">03</span>
+          <h3 data-i18n="ej3.name">Extensión de la pierna</h3>
+          <p class="step-orig">Estensione della gamba</p>
+          <p class="step-d" data-i18n="ej3.desc">La pierna se extiende contra la resistencia del resorte, sin perder el centro.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej3.works">Isquiotibiales · Control</b></p>
+          <blockquote data-i18n="ej3.cue">«Segunda posición, levanta la cabeza.»</blockquote>
+        </li>
+        <li class="step" data-clip="ej4-nariz-boca" data-orig="Naso e bocca">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej4-nariz-boca.jpg" data-src="assets/video/ej4-nariz-boca.mp4"></video>
+          <span class="step-n">04</span>
+          <h3 data-i18n="ej4.name">Nariz y boca</h3>
+          <p class="step-orig">Naso e bocca</p>
+          <p class="step-d" data-i18n="ej4.desc">Inhalar por la nariz, exhalar por la boca: el patrón de respiración que acompaña cada repetición.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej4.works">Respiración · Abdomen</b></p>
+          <blockquote data-i18n="ej4.cue">«E inspiro por la nariz… uno, dos, tres, cuatro, cinco.»</blockquote>
+        </li>
+        <li class="step" data-clip="ej5-extension-gluteo" data-orig="Estensione e gluteo">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej5-extension-gluteo.jpg" data-src="assets/video/ej5-extension-gluteo.mp4"></video>
+          <span class="step-n">05</span>
+          <h3 data-i18n="ej5.name">Extensión y glúteo</h3>
+          <p class="step-orig">Estensione e gluteo</p>
+          <p class="step-d" data-i18n="ej5.desc">De pie frente al equipo, la pierna se extiende hacia atrás y el glúteo se activa con los tobillos alineados.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej5.works">Glúteos · Cadena posterior</b></p>
+          <blockquote data-i18n="ej5.cue">«Con los tobillos atrás. Activo el glúteo, regreso.»</blockquote>
+        </li>
+        <li class="step" data-clip="ej6-apertura" data-orig="Apertura">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej6-apertura.jpg" data-src="assets/video/ej6-apertura.mp4"></video>
+          <span class="step-n">06</span>
+          <h3 data-i18n="ej6.name">Apertura</h3>
+          <p class="step-orig">Apertura</p>
+          <p class="step-d" data-i18n="ej6.desc">Las piernas se abren con control desde el centro, sin que la pelvis se mueva.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej6.works">Aductores · Estabilidad</b></p>
+          <blockquote data-i18n="ej6.cue">«Inspiro en el centro.»</blockquote>
+        </li>
+        <li class="step" data-clip="ej7-cruce-pierna" data-orig="Incrocio della gamba">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej7-cruce-pierna.jpg" data-src="assets/video/ej7-cruce-pierna.mp4"></video>
+          <span class="step-n">07</span>
+          <h3 data-i18n="ej7.name">Cruce de pierna</h3>
+          <p class="step-orig">Incrocio della gamba</p>
+          <p class="step-d" data-i18n="ej7.desc">Una pierna cruza por delante para estirar y fortalecer la cadera en una línea larga.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej7.works">Cadera · Elongación</b></p>
+          <blockquote data-i18n="ej7.cue">«Ahora pongo la pierna acá: el cruce.»</blockquote>
+        </li>
+        <li class="step" data-clip="ej8-brazo" data-orig="Braccio attaccato">
+          <video class="step-v" muted loop playsinline preload="none" poster="assets/video/ej8-brazo.jpg" data-src="assets/video/ej8-brazo.mp4"></video>
+          <span class="step-n">08</span>
+          <h3 data-i18n="ej8.name">Brazo pegado</h3>
+          <p class="step-orig">Braccio attaccato</p>
+          <p class="step-d" data-i18n="ej8.desc">Los brazos quedan pegados al cuerpo para que todo el trabajo salga del abdomen. Cierre con respiración.</p>
+          <p class="step-w"><span data-i18n="clase.works">Trabaja</span> <b data-i18n="ej8.works">Abdomen · Respiración</b></p>
+          <blockquote data-i18n="ej8.cue">«Y el último respiro… y suelten.»</blockquote>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-            <div class="planes-grid">
-                <!-- PLAN PRINCIPIANTE -->
-                <div class="plan-card">
-                    <div class="plan-header">
-                        <a href="planes.html#detalle-principiante" class="plan-header-link">
-                            <div class="plan-icon">🌱</div>
-                            <div class="plan-name" data-i18n="plan.principiante.name">PRINCIPIANTE</div>
-                            <div class="plan-subtitle" data-i18n="plan.principiante.subtitle">Comienza tu viaje</div>
-                            <p class="plan-description" data-i18n="plan.principiante.desc">Perfecto para quienes inician en el mundo del pilates</p>
-                            <span class="plan-header-cta" data-i18n="common.ver_plan_completo">Ver plan completo →</span>
-                        </a>
-                    </div>
-                    <div class="plan-benefits">
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.principiante.b1">Clases en vivo personalizadas</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.principiante.b2">Acceso 24/7 a la plataforma</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.principiante.b3">Guía de nutrición básica</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.principiante.b4">Soporte vía email</span>
-                        </div>
-                    </div>
-                    <div class="plan-footer">
-                        <button class="btn btn-primary btn-add-cart" data-item-id="plan-principiante">+ Agregar a mi consulta</button>
-                    </div>
-                </div>
+<!-- CREDENCIALES -->
+<section class="cred" id="credenciales">
+  <div class="wrap">
+    <div class="cred-head">
+      <div>
+        <p class="kicker dark rv" data-i18n="cred.kicker">Formación verificable</p>
+        <h2 class="h2 rv" data-i18n-html="cred.title">Credenciales <em>reales,</em> tal como fueron emitidas.</h2>
+      </div>
+      <dl class="stats rv">
+        <div><dd data-count="2005">2005</dd><dt data-i18n="cred.s1">Docente desde</dt></div>
+        <div><dd data-count="11">11</dd><dt data-i18n="cred.s2">Credenciales</dt></div>
+        <div><dd>CONI</dd><dt data-i18n="cred.s3">Reconocimiento vía CSEN</dt></div>
+      </dl>
+    </div>
+  </div>
 
-                <!-- PLAN INTERMEDIO -->
-                <div class="plan-card destacado">
-                    <div class="plan-header">
-                        <a href="planes.html#detalle-intermedio" class="plan-header-link">
-                            <div class="plan-icon">💪</div>
-                            <div class="plan-name" data-i18n="plan.intermedio.name">INTERMEDIO</div>
-                            <div class="plan-subtitle" data-i18n="plan.intermedio.subtitle">Acelera tu progreso</div>
-                            <p class="plan-description" data-i18n="plan.intermedio.desc">Para quienes ya tienen experiencia y buscan resultados</p>
-                            <div class="plan-badge" data-i18n="plan.intermedio.badge">⭐ MÁS POPULAR</div>
-                            <span class="plan-header-cta" data-i18n="common.ver_plan_completo">Ver plan completo →</span>
-                        </a>
-                    </div>
-                    <div class="plan-benefits">
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.intermedio.b1">Clases en vivo 3x/semana</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.intermedio.b2">Plan personalizado</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.intermedio.b3">Consultas nutrición 1:1</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.intermedio.b4">Seguimiento de progreso</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.intermedio.b5">Comunidad privada</span>
-                        </div>
-                    </div>
-                    <div class="plan-footer">
-                        <button class="btn btn-primary btn-add-cart" data-item-id="plan-intermedio">+ Agregar a mi consulta</button>
-                    </div>
-                </div>
+  <div class="shelf-wrap rv">
+    <div class="shelf" id="shelf" tabindex="0">
+      <button class="cert" data-i="0"><span class="paper"><img src="assets/img/certificados/thumb/c0.webp" alt="Certificado Allenamento al Femminile, World Fitness Academy y CSEN" loading="lazy"></span><b>Allenamento al Femminile</b><small>World Fitness Academy · CSEN · 2025</small></button>
+      <button class="cert" data-i="1"><span class="paper"><img src="assets/img/certificados/thumb/c1.webp" alt="Diploma europeo de Pilates ESWA" loading="lazy"></span><b>Pilates profesional</b><small>ESWA · EQF 3 · 2026</small></button>
+      <button class="cert" data-i="2"><span class="paper"><img src="assets/img/certificados/thumb/c2.webp" alt="Diploma europeo de Nutrición ESWA" loading="lazy"></span><b>Nutrición profesional</b><small>ESWA · EQF 3 · 2026</small></button>
+      <button class="cert" data-i="3"><span class="paper"><img src="assets/img/certificados/thumb/c3.webp" alt="Diploma europeo de Entrenadora Personal ESWA" loading="lazy"></span><b>Entrenadora Personal</b><small>ESWA · EQF 4 · 2026</small></button>
+      <button class="cert" data-i="5"><span class="paper"><img src="assets/img/certificados/thumb/c5.webp" alt="Diploma Nacional de Instructora de Pilates Nivel II" loading="lazy"></span><b>Instructora de Pilates Nivel II</b><small>Accademia Italiana Fitness · 2023</small></button>
+      <button class="cert" data-i="6"><span class="paper"><img src="assets/img/certificados/thumb/c6.webp" alt="Diploma Nacional de Entrenadora Personal Nivel II" loading="lazy"></span><b>Entrenadora Personal Nivel II</b><small>Accademia Italiana Fitness · 2024</small></button>
+      <button class="cert" data-i="8"><span class="paper"><img src="assets/img/certificados/thumb/c8.webp" alt="Credencial técnica de Pilates Nivel II" loading="lazy"></span><b>Tesserino técnico Pilates II</b><small>Accademia Fitness · OPES · 2023</small></button>
+      <button class="cert" data-i="7"><span class="paper"><img src="assets/img/certificados/thumb/c7.webp" alt="Credencial técnica AIF de Entrenadora Personal Nivel II" loading="lazy"></span><b>Credencial PT Nivel II</b><small>AIF · Italia · 2024</small></button>
+      <button class="cert" data-i="9"><span class="paper"><img src="assets/img/certificados/thumb/c9.webp" alt="Tesserino técnico Ara 2025" loading="lazy"></span><b>Tesserino técnico 2025</b><small>Pilates y gimnasia para la salud</small></button>
+      <button class="cert" data-i="4"><span class="paper"><img src="assets/img/certificados/thumb/c4.webp" alt="Carné oficial AIF de Personal Food Shopper" loading="lazy"></span><b>Personal Food Shopper</b><small>Carné oficial AIF · 2026</small></button>
+      <button class="cert" data-i="10"><span class="paper"><img src="assets/img/certificados/thumb/c10.webp" alt="Credencial profesional de Personal Food Shopper" loading="lazy"></span><b>Personal Food Shopper</b><small>Credencial profesional · 2026</small></button>
+    </div>
+  </div>
+  <div class="wrap shelf-foot">
+    <p class="hint" data-i18n="cred.hint">Toca un certificado para verlo completo.</p>
+    <div class="shelf-nav">
+      <button class="round" id="shelfPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round" id="shelfNext" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
 
-                <!-- PLAN AVANZADO -->
-                <div class="plan-card">
-                    <div class="plan-header">
-                        <a href="planes.html#detalle-avanzado" class="plan-header-link">
-                            <div class="plan-icon">⭐</div>
-                            <div class="plan-name" data-i18n="plan.avanzado.name">AVANZADO</div>
-                            <div class="plan-subtitle" data-i18n="plan.avanzado.subtitle">Transformación completa</div>
-                            <p class="plan-description" data-i18n="plan.avanzado.desc">Transformación integral con seguimiento máximo</p>
-                            <span class="plan-header-cta" data-i18n="common.ver_plan_completo">Ver plan completo →</span>
-                        </a>
-                    </div>
-                    <div class="plan-benefits">
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.avanzado.b1">Entrenamiento personalizado</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.avanzado.b2">Clases ilimitadas</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.avanzado.b3">Nutricionista dedicada</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.avanzado.b4">Plan integral pilates + nutrición</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.avanzado.b5">Seguimiento semanal</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-check">✓</span>
-                            <span data-i18n="plan.avanzado.b6">Acceso VIP prioritario</span>
-                        </div>
-                    </div>
-                    <div class="plan-footer">
-                        <button class="btn btn-primary btn-add-cart" data-item-id="plan-avanzado">+ Agregar a mi consulta</button>
-                    </div>
-                </div>
-            </div>
+<!-- SOBRE ARA -->
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grid">
+    <div>
+      <p class="kicker rv" data-i18n="sobre.kicker">Sobre Ara</p>
+      <p class="sobre-quote rv" data-i18n-html="sobre.quote">Enseño a moverte <em>mejor</em>, no solo a moverte más.</p>
+      <p class="sobre-sign rv">Aranirca Marcano</p>
+    </div>
+    <div>
+      <p class="sobre-text rv" data-i18n-html="cert.infobox"><strong>Profesora egresada de la Universidad de Educación Física y Deporte</strong>, con trayectoria profesional desde 2005. Certificada internacionalmente en Italia — CSEN, reconocido por el CONI (Comité Olímpico Nacional Italiano), y World Fitness Academy.</p>
+      <ul class="facts">
+        <li class="rv"><span>01</span><p data-i18n="sobre.f1">Universidad de Educación Física y Deporte</p></li>
+        <li class="rv"><span>02</span><p data-i18n="sobre.f2">Trayectoria profesional desde 2005</p></li>
+        <li class="rv"><span>03</span><p data-i18n="sobre.f3">CSEN, reconocido por el CONI (Comité Olímpico Nacional Italiano)</p></li>
+        <li class="rv"><span>04</span><p data-i18n="sobre.f4">World Fitness Academy · Accademia Italiana Fitness · ESWA</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="planes" id="planes">
+  <div class="wrap">
+    <div class="sec-head light">
+      <p class="kicker rv" data-i18n="planes.kicker">Planes</p>
+      <h2 class="h2 rv" data-i18n-html="planes.title">Elige cómo <em>empezar.</em></h2>
+      <p class="sec-lead rv" data-i18n="planes_home.subtitle">Cada plan está diseñado para adaptarse a tu nivel y objetivos. Agregá el que te interese a tu consulta.</p>
+    </div>
+    <div class="plan-grid">
+      <article class="plan rv">
+        <p class="plan-n">I</p>
+        <h3 data-i18n="plan.principiante.name">PRINCIPIANTE</h3>
+        <p class="plan-sub" data-i18n="plan.principiante.subtitle">Comienza tu viaje</p>
+        <p class="plan-d" data-i18n="plan.principiante.desc">Perfecto para quienes inician en el mundo del pilates</p>
+        <ul class="plan-list">
+          <li data-i18n="plan.principiante.b1">Clases en vivo personalizadas</li>
+          <li data-i18n="plan.principiante.b2">Acceso 24/7 a la plataforma</li>
+          <li data-i18n="plan.principiante.b3">Guía de nutrición básica</li>
+          <li data-i18n="plan.principiante.b4">Soporte vía email</li>
+        </ul>
+        <div class="plan-foot">
+          <button class="btn btn-line btn-add-cart" data-item-id="plan-principiante">+ Agregar a mi consulta</button>
+          <a class="plan-more" href="planes.html#detalle-principiante" data-i18n="common.ver_plan_completo">Ver plan completo →</a>
         </div>
-    </section>
-
-    <!-- CERTIFICADOS -->
-    <section id="certificados">
-        <div class="container">
-            <h2 data-i18n="cert.title">Certificaciones</h2>
-            <p class="section-subtitle" data-i18n="cert.subtitle">Profesional certificada internacionalmente</p>
-
-            <div class="certificados-grid">
-                <article class="cert-card cert-card-featured">
-                    <a href="assets/img/certificado-allenamento-femminile.jpg" target="_blank" rel="noopener" class="cert-image-link" data-i18n-aria-label="cert.image_aria" aria-label="Ver certificado completo">
-                        <img src="assets/img/certificado-allenamento-femminile.jpg" data-i18n-alt="cert.image_alt" alt="Certificado Allenamento al Femminile" class="cert-image">
-                    </a>
-                    <div class="cert-title" data-i18n="cert.card1_title">Allenamento al Femminile</div>
-                    <div class="cert-entity">World Fitness Academy (WFA) &amp; CSEN</div>
-                    <div class="cert-detail">📍 <span data-i18n="cert.italia">Italia</span></div>
-                    <div class="cert-detail" data-i18n="cert.card1_date">📅 23 de marzo de 2025</div>
-                </article>
-
-                <a class="cert-card cert-document" href="assets/img/originales/Diploma_ESWA_ARANIRCA_MARCANO_PILATES.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-1.png" alt="Diploma europeo de Pilates ESWA"><span class="cert-title">Pilates profesional</span><span class="cert-entity">European Sport &amp; Wellness Alliance (ESWA)</span><span class="cert-detail">📘 EQF Nivel 3 · Formación + práctica supervisada</span><span class="cert-detail">📅 Emitido: 29 de julio de 2026</span><span class="cert-detail">🔖 ESWA-IT-2026-00322</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/Diploma_ESWA_ARANIRCA_MARCANO_NUTRITION.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-2.png" alt="Diploma europeo de Nutrición ESWA"><span class="cert-title">Nutrición profesional</span><span class="cert-entity">European Sport &amp; Wellness Alliance (ESWA)</span><span class="cert-detail">📘 EQF Nivel 3 · Formación + práctica supervisada</span><span class="cert-detail">📅 Emitido: 29 de julio de 2026</span><span class="cert-detail">🔖 ESWA-IT-2026-00320</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/Diploma_ESWA_ARANIRCA_MARCANO_PERSONAL_TRAINER.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-3.png" alt="Diploma europeo de Entrenadora Personal ESWA"><span class="cert-title">Entrenadora Personal</span><span class="cert-entity">European Sport &amp; Wellness Alliance (ESWA)</span><span class="cert-detail">📘 EQF Nivel 4 · 88 h + práctica supervisada</span><span class="cert-detail">📅 Emitido: 29 de julio de 2026</span><span class="cert-detail">🔖 ESWA-IT-2026-00321</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/aif_card.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-4.png" alt="Carné oficial AIF de Personal Food Shopper"><span class="cert-title">Personal Food Shopper</span><span class="cert-entity">Carné oficial AIF · Italia</span><span class="cert-detail">🪪 Albo AIF · Credencial profesional</span><span class="cert-detail">📅 Emitido: 8 de enero de 2026</span><span class="cert-detail">🔖 Registro: 202270508</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/Diploma Nazionale  Pilates ll livello (1).pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-5.png" alt="Diploma Nacional de Instructora de Pilates Nivel II"><span class="cert-title">Instructora de Pilates Nivel II</span><span class="cert-entity">Accademia Italiana Fitness (AIF)</span><span class="cert-detail">🏅 Gimnasia Pilates · Nivel II</span><span class="cert-detail">📅 Emitido: 21 de abril de 2023</span><span class="cert-detail">🇮🇹 Diploma nacional italiano</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/certificate_aif_ Diploma Nazionale PT.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-6.png" alt="Diploma Nacional de Entrenadora Personal Nivel II"><span class="cert-title">Entrenadora Personal Nivel II</span><span class="cert-entity">Accademia Italiana Fitness (AIF)</span><span class="cert-detail">🏋️ Actividad deportiva para salud y fitness</span><span class="cert-detail">📅 Emitido: 21 de octubre de 2024</span><span class="cert-detail">🔖 Albo Nacional AIF: 202183404</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/Tesserino PT livello 2 allenatore.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-7.png" alt="Credencial técnica AIF de Entrenadora Personal Nivel II"><span class="cert-title">Entrenadora Personal Nivel II</span><span class="cert-entity">Credencial técnica AIF · Italia</span><span class="cert-detail">🏋️ Calificación: instructora de II nivel</span><span class="cert-detail">📅 Emitido: 21 de octubre de 2024</span><span class="cert-detail">🔖 Registro: 202183404</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/Tesserino tecnico pilates ll.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-8.png" alt="Credencial técnica de Pilates Nivel II"><span class="cert-title">Tesserino técnico Pilates Nivel II</span><span class="cert-entity">Accademia Fitness · OPES Italia</span><span class="cert-detail">🧘 Pilates · Instructora Nivel II</span><span class="cert-detail">📅 Emitido: 8 de enero de 2023</span><span class="cert-detail">🔖 Registro OPES: AF 15769</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/Tesserino técnico Ara 2025.pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-9.png" alt="Tesserino técnico Ara 2025"><span class="cert-title">Tesserino técnico Ara 2025</span><span class="cert-entity">Registro oficial · Italia</span><span class="cert-detail">🧘 Pilates y gimnasia para la salud</span><span class="cert-detail">🏅 Calificación: instructora 2° nivel</span><span class="cert-detail">🔖 Registro: 202408749 · 1 de marzo de 2024</span>
-                </a>
-                <a class="cert-card cert-document" href="assets/img/originales/DOC-20260331-WA0048..pdf" target="_blank" rel="noopener">
-                    <img class="cert-thumb" src="assets/img/certificados/certificado-10.png" alt="Credencial profesional de Personal Food Shopper"><span class="cert-title">Personal Food Shopper</span><span class="cert-entity">Credencial profesional · Italia</span><span class="cert-detail">🪪 Documento de acreditación AIF</span><span class="cert-detail">📅 Vigente hasta: 31 de diciembre de 2026</span><span class="cert-detail">👤 Aranirca Marcano</span>
-                </a>
-            </div>
-
-            <div class="info-box">
-                <p data-i18n-html="cert.infobox"><strong>Profesora egresada de la Universidad de Educación Física y Deporte</strong>, con trayectoria profesional desde 2005. Certificada internacionalmente en Italia — CSEN, reconocido por el CONI (Comité Olímpico Nacional Italiano), y World Fitness Academy.</p>
-            </div>
+      </article>
+      <article class="plan plan-star rv">
+        <p class="plan-badge" data-i18n="plan.intermedio.badge">MÁS POPULAR</p>
+        <p class="plan-n">II</p>
+        <h3 data-i18n="plan.intermedio.name">INTERMEDIO</h3>
+        <p class="plan-sub" data-i18n="plan.intermedio.subtitle">Acelera tu progreso</p>
+        <p class="plan-d" data-i18n="plan.intermedio.desc">Para quienes ya tienen experiencia y buscan resultados</p>
+        <ul class="plan-list">
+          <li data-i18n="plan.intermedio.b1">Clases en vivo 3x/semana</li>
+          <li data-i18n="plan.intermedio.b2">Plan personalizado</li>
+          <li data-i18n="plan.intermedio.b3">Consultas nutrición 1:1</li>
+          <li data-i18n="plan.intermedio.b4">Seguimiento de progreso</li>
+          <li data-i18n="plan.intermedio.b5">Comunidad privada</li>
+        </ul>
+        <div class="plan-foot">
+          <button class="btn btn-sand btn-add-cart" data-item-id="plan-intermedio">+ Agregar a mi consulta</button>
+          <a class="plan-more" href="planes.html#detalle-intermedio" data-i18n="common.ver_plan_completo">Ver plan completo →</a>
         </div>
-    </section>
-
-    <!-- HORARIOS -->
-    <section id="horarios">
-        <div class="container">
-            <h2 data-i18n="horarios.title">Disponibilidad</h2>
-            <p class="section-subtitle" data-i18n="horarios.subtitle">Encuentra el horario que se adapte a ti</p>
-
-            <div class="horario-box">
-                <div class="horario-header">
-                    <div class="horario-icon">📅</div>
-                    <h3 data-i18n="horarios.box_title">Clases Disponibles</h3>
-                </div>
-                <p data-i18n="horarios.p1">Las clases en vivo se adaptan a tu zona horaria. Sesiones 3-4 veces por semana a tu medida.</p>
-                <p data-i18n="horarios.p2_presencial">📍 ¿Estás en Italia? También podemos coordinar sesiones presenciales.</p>
-                <p data-i18n-html="horarios.p3">📱 <strong>Contacta para conocer los horarios exactos y disponibilidad actual.</strong></p>
-            </div>
+      </article>
+      <article class="plan rv">
+        <p class="plan-n">III</p>
+        <h3 data-i18n="plan.avanzado.name">AVANZADO</h3>
+        <p class="plan-sub" data-i18n="plan.avanzado.subtitle">Transformación completa</p>
+        <p class="plan-d" data-i18n="plan.avanzado.desc">Transformación integral con seguimiento máximo</p>
+        <ul class="plan-list">
+          <li data-i18n="plan.avanzado.b1">Entrenamiento personalizado</li>
+          <li data-i18n="plan.avanzado.b2">Clases ilimitadas</li>
+          <li data-i18n="plan.avanzado.b3">Nutricionista dedicada</li>
+          <li data-i18n="plan.avanzado.b4">Plan integral pilates + nutrición</li>
+          <li data-i18n="plan.avanzado.b5">Seguimiento semanal</li>
+          <li data-i18n="plan.avanzado.b6">Acceso VIP prioritario</li>
+        </ul>
+        <div class="plan-foot">
+          <button class="btn btn-line btn-add-cart" data-item-id="plan-avanzado">+ Agregar a mi consulta</button>
+          <a class="plan-more" href="planes.html#detalle-avanzado" data-i18n="common.ver_plan_completo">Ver plan completo →</a>
         </div>
-    </section>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- CONTACTO -->
-    <section id="contacto">
-        <div class="container">
-            <h2 data-i18n="contacto.title">¿Listo para Transformarte?</h2>
-            <p class="section-subtitle" data-i18n="contacto.subtitle">Contáctame y comencemos tu viaje juntas</p>
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <p class="kicker dark rv" data-i18n="contacto.kicker">Contacto</p>
+    <h2 class="contacto-big rv" data-i18n-html="contacto.big">Tu próxima clase empieza con <em>una respiración.</em></h2>
+    <div class="contacto-grid">
+      <div class="avail rv">
+        <h3 data-i18n="horarios.title">Disponibilidad</h3>
+        <p data-i18n="horarios.p1">Las clases en vivo se adaptan a tu zona horaria. Sesiones 3-4 veces por semana a tu medida.</p>
+        <p data-i18n="horarios.p2_presencial">¿Estás en Italia? También podemos coordinar sesiones presenciales.</p>
+      </div>
+      <div class="contact-links">
+        <a class="clink rv" href="https://wa.me/393891131525" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.6z"/><path d="M9 8.8c.3 2.6 2.4 4.9 5.2 5.4l1.1-1.2-1.7-.9-.8.6c-.9-.4-1.7-1.2-2.1-2.1l.6-.8-.9-1.7z"/></svg>
+          <span><b data-i18n="contacto.whatsapp_title">WhatsApp</b><small>+39 389 1131525</small></span>
+          <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="clink rv" href="mailto:aranircamar1@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          <span><b data-i18n="contacto.email_title">Email</b><small>aranircamar1@gmail.com</small></span>
+          <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="contacto-grid">
-                <a href="https://wa.me/393891131525" target="_blank" class="contact-card">
-                    <div class="contact-icon">📱</div>
-                    <h3 data-i18n="contacto.whatsapp_title">WhatsApp</h3>
-                    <p class="contact-link">+39 389 1131525</p>
-                    <p class="contact-subtitle" data-i18n="contacto.whatsapp_sub">Respuesta inmediata</p>
-                </a>
+</main>
 
-                <a href="mailto:aranircamar1@gmail.com" class="contact-card">
-                    <div class="contact-icon">✉️</div>
-                    <h3 data-i18n="contacto.email_title">Email</h3>
-                    <p class="contact-link">aranircamar1@gmail.com</p>
-                    <p class="contact-subtitle" data-i18n="contacto.email_sub">Consultas detalladas</p>
-                </a>
-            </div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="#inicio" class="brand">ARA <span>TRAINER</span></a>
+    <p data-i18n="footer.by">Aranirca Marcano · Pilates y Nutrición</p>
+    <p class="foot-small" data-i18n="footer.rights2">© 2026 Ara Trainer. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- MENÚ MÓVIL -->
+<div class="mmenu" id="mmenu" hidden>
+  <nav>
+    <a href="#clase" data-i18n="nav.clase">La clase</a>
+    <a href="#credenciales" data-i18n="nav.credenciales">Credenciales</a>
+    <a href="#planes" data-i18n="nav.planes">Planes</a>
+    <a href="planes.html#servicios-detalle" data-i18n="nav.servicios">Servicios</a>
+    <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+  </nav>
+</div>
+
+<!-- VISOR DE CERTIFICADOS -->
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bg" data-v="close"></div>
+  <div class="viewer-panel" role="dialog" aria-modal="true">
+    <button class="round viewer-x" data-v="close" aria-label="Cerrar" data-i18n-aria-label="viewer.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <figure class="viewer-fig"><img id="viewerImg" src="" alt=""></figure>
+    <div class="viewer-cap">
+      <div><b id="viewerTitle"></b><span id="viewerSub"></span></div>
+      <a id="viewerPdf" class="btn btn-sm btn-line" href="#" target="_blank" rel="noopener"><span data-i18n="cred.pdf">Ver documento original</span></a>
+    </div>
+    <button class="round viewer-prev" data-v="prev" aria-label="Anterior" data-i18n-aria-label="viewer.prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="round viewer-next" data-v="next" aria-label="Siguiente" data-i18n-aria-label="viewer.next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<!-- CARRITO DE CONSULTA (mismo funcionamiento que antes) -->
+<button id="cart-fab" class="cart-fab" data-i18n-aria-label="cart.fab_aria" aria-label="Abrir mi consulta">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+  <span id="cart-count" class="cart-badge">0</span>
+</button>
+<div id="cart-overlay" class="cart-overlay"></div>
+<aside id="cart-drawer" class="cart-drawer">
+  <div class="cart-header">
+    <h3 data-i18n="cart.title">Mi Consulta</h3>
+    <button id="cart-close" class="cart-close" data-i18n-aria-label="cart.close_aria" aria-label="Cerrar">&times;</button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div id="cart-empty" class="cart-empty">
+    <p data-i18n="cart.empty_line1">Todavía no agregaste nada.</p>
+    <p class="cart-empty-sub" data-i18n="cart.empty_line2">Elegí un plan o servicio que te interese</p>
+  </div>
+  <div id="cart-form-section" class="cart-form-section" style="display: none;">
+    <button id="cart-form-toggle" class="cart-form-toggle" onclick="toggleFormSection()">Generar plan personalizado</button>
+    <div id="cart-form-content" class="cart-form-content" style="display: none;">
+      <p class="cart-form-intro">Completa esta información para que Ara cree tu plan personalizado</p>
+      <div class="form-group">
+        <label for="plan-dias">Días por semana *</label>
+        <select id="plan-dias" required>
+          <option value="">-- Selecciona --</option>
+          <option value="2">2 días por semana</option>
+          <option value="3">3 días por semana</option>
+          <option value="4">4 días por semana</option>
+          <option value="5">5 días por semana</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="plan-duracion">Duración de sesión *</label>
+          <select id="plan-duracion" required>
+            <option value="">-- Selecciona --</option>
+            <option value="30">30 minutos</option>
+            <option value="45">45 minutos</option>
+            <option value="60">60 minutos</option>
+          </select>
         </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <p data-i18n="footer.rights">© 2025 Ara Trainer. Todos los derechos reservados.</p>
-        <p data-i18n="footer.made_by">Hecho con 💚 por Aranirca Marcano</p>
-        <p class="footer-small" data-i18n="footer.tagline">Entrenador Personal Certificado | Pilates Online | Nutrición</p>
-    </footer>
-
-    <!-- CARRITO DE CONSULTA -->
-    <button id="cart-fab" class="cart-fab" data-i18n-aria-label="cart.fab_aria" aria-label="Abrir mi consulta">
-        🛒
-        <span id="cart-count" class="cart-badge">0</span>
-    </button>
-
-    <div id="cart-overlay" class="cart-overlay"></div>
-
-    <aside id="cart-drawer" class="cart-drawer">
-        <div class="cart-header">
-            <h3 data-i18n="cart.title">Mi Consulta</h3>
-            <button id="cart-close" class="cart-close" data-i18n-aria-label="cart.close_aria" aria-label="Cerrar">&times;</button>
+        <div class="form-group">
+          <label for="plan-ejercicios">Tipo de ejercicios *</label>
+          <select id="plan-ejercicios" required>
+            <option value="">-- Selecciona --</option>
+            <option value="mat">Pilates Mat</option>
+            <option value="reformer">Pilates Reformer</option>
+            <option value="mixto">Mixto</option>
+          </select>
         </div>
-
-        <div id="cart-items" class="cart-items"></div>
-
-        <div id="cart-empty" class="cart-empty">
-            <p data-i18n="cart.empty_line1">Todavía no agregaste nada.</p>
-            <p class="cart-empty-sub" data-i18n="cart.empty_line2">Elegí un plan o servicio que te interese ✨</p>
+      </div>
+      <div class="form-group">
+        <label for="plan-objetivo">Objetivo principal *</label>
+        <select id="plan-objetivo" required>
+          <option value="">-- Selecciona --</option>
+          <option value="weight-loss">Pérdida de peso</option>
+          <option value="strength">Aumento de fuerza</option>
+          <option value="flexibility">Flexibilidad</option>
+          <option value="posture">Corrección postural</option>
+          <option value="general">Bienestar general</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="plan-peso">Peso (kg) *</label>
+          <input type="number" id="plan-peso" placeholder="Ej: 70" min="30" max="200" required>
         </div>
-
-        <!-- Formulario Personalización DENTRO del carrito -->
-        <div id="cart-form-section" class="cart-form-section" style="display: none;">
-            <button id="cart-form-toggle" class="cart-form-toggle" onclick="toggleFormSection()">
-                📋 Generar Plan Personalizado
-            </button>
-
-            <div id="cart-form-content" class="cart-form-content" style="display: none;">
-                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">Completa esta información para que Ara cree tu plan personalizado</p>
-
-                <div class="form-group">
-                    <label>Días por Semana *</label>
-                    <select id="plan-dias" required>
-                        <option value="">-- Selecciona --</option>
-                        <option value="2">2 días por semana</option>
-                        <option value="3">3 días por semana</option>
-                        <option value="4">4 días por semana</option>
-                        <option value="5">5 días por semana</option>
-                    </select>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Duración de Sesión *</label>
-                        <select id="plan-duracion" required>
-                            <option value="">-- Selecciona --</option>
-                            <option value="30">30 minutos</option>
-                            <option value="45">45 minutos</option>
-                            <option value="60">60 minutos</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Tipo de Ejercicios *</label>
-                        <select id="plan-ejercicios" required>
-                            <option value="">-- Selecciona --</option>
-                            <option value="mat">Pilates Mat</option>
-                            <option value="reformer">Pilates Reformer</option>
-                            <option value="mixto">Mixto</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Objetivo Principal *</label>
-                    <select id="plan-objetivo" required>
-                        <option value="">-- Selecciona --</option>
-                        <option value="weight-loss">Pérdida de peso</option>
-                        <option value="strength">Aumento de fuerza</option>
-                        <option value="flexibility">Flexibilidad</option>
-                        <option value="posture">Corrección postural</option>
-                        <option value="general">Bienestar general</option>
-                    </select>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Peso (kg) *</label>
-                        <input type="number" id="plan-peso" placeholder="Ej: 70" min="30" max="200" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Altura (cm) *</label>
-                        <input type="number" id="plan-altura" placeholder="Ej: 170" min="120" max="230" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Notas Adicionales (Opcional)</label>
-                    <textarea id="plan-notas" rows="2" placeholder="Ej: lesiones previas, limitaciones..."></textarea>
-                </div>
-            </div>
+        <div class="form-group">
+          <label for="plan-altura">Altura (cm) *</label>
+          <input type="number" id="plan-altura" placeholder="Ej: 170" min="120" max="230" required>
         </div>
+      </div>
+      <div class="form-group">
+        <label for="plan-notas">Notas adicionales (opcional)</label>
+        <textarea id="plan-notas" rows="2" placeholder="Ej: lesiones previas, limitaciones..."></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <label class="checkbox-label" for="cart-presencial">
+      <input type="checkbox" id="cart-presencial">
+      <span data-i18n="cart.presencial_label">Prefiero modalidad presencial (si estoy en Italia)</span>
+    </label>
+    <label for="cart-note" data-i18n="cart.note_label">Comentario adicional (opcional)</label>
+    <textarea id="cart-note" rows="3" data-i18n-placeholder="cart.note_placeholder" placeholder="Ej: prefiero horario de tarde..."></textarea>
+    <button id="cart-whatsapp" class="btn btn-sand cart-btn" data-i18n="cart.btn_whatsapp">Enviar consulta</button>
+  </div>
+</aside>
 
-        <div class="cart-footer">
-            <label class="checkbox-label" for="cart-presencial">
-                <input type="checkbox" id="cart-presencial">
-                <span data-i18n="cart.presencial_label">📍 Prefiero modalidad presencial (si estoy en Italia)</span>
-            </label>
-            <label for="cart-note" data-i18n="cart.note_label">Comentario adicional (opcional)</label>
-            <textarea id="cart-note" rows="3" data-i18n-placeholder="cart.note_placeholder" placeholder="Ej: prefiero horario de tarde..."></textarea>
-            <button id="cart-whatsapp" class="btn btn-primary cart-btn" data-i18n="cart.btn_whatsapp">📱 Enviar consulta</button>
-        </div>
-    </aside>
-
-    <style>
-        .cart-form-section {
-            padding: 15px;
-            border-top: 1px solid #e5e7eb;
-            margin-top: 15px;
-        }
-
-        .cart-form-toggle {
-            width: 100%;
-            padding: 12px;
-            background: #f9f6f0;
-            border: 1px solid #d4c88e;
-            border-radius: 8px;
-            color: var(--primary-dark);
-            font-weight: 500;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s;
-            text-align: left;
-        }
-
-        .cart-form-toggle:hover {
-            background: #f0ede5;
-        }
-
-        .cart-form-content {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .cart-form-content .form-group {
-            margin-bottom: 12px;
-        }
-
-        .cart-form-content label {
-            display: block;
-            font-weight: 500;
-            margin-bottom: 5px;
-            font-size: 13px;
-            color: #333;
-        }
-
-        .cart-form-content select,
-        .cart-form-content input,
-        .cart-form-content textarea {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #d4c88e;
-            border-radius: 6px;
-            font-size: 13px;
-        }
-
-        .cart-form-content .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-            color: #999;
-        }
-
-        .modal-body {
-            padding: 20px;
-        }
-
-        .modal-footer {
-            display: flex;
-            gap: 10px;
-            padding: 20px;
-            border-top: 1px solid #e5e7eb;
-            justify-content: flex-end;
-        }
-
-        .modal-footer .btn {
-            flex: 1;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        @media (max-width: 768px) {
-            .form-row {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .cart-form-content .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text-dark);
-            font-size: 14px;
-        }
-
-        .form-group select,
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: inherit;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(212, 200, 142, 0.1);
-        }
-    </style>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/accordion.js"></script>
-    <script type="module" src="js/cart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ara.js"></script>
+<script type="module" src="js/cart.js"></script>
 </body>
 </html>

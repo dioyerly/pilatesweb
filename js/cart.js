@@ -15,13 +15,13 @@ let saveConsultation = async () => { /* Firebase akan cargar después */ };
 
 // Catálogo de planes y servicios que se pueden agregar a la consulta
 const CATALOG = {
-    'plan-principiante': { nameKey: 'catalog.plan_principiante', typeKey: 'catalog.type_plan', icon: '🌱' },
-    'plan-intermedio': { nameKey: 'catalog.plan_intermedio', typeKey: 'catalog.type_plan', icon: '💪' },
-    'plan-avanzado': { nameKey: 'catalog.plan_avanzado', typeKey: 'catalog.type_plan', icon: '⭐' },
-    'servicio-pilates': { nameKey: 'catalog.servicio_pilates', typeKey: 'catalog.type_servicio', icon: '🧘‍♀️' },
-    'servicio-nutricion': { nameKey: 'catalog.servicio_nutricion', typeKey: 'catalog.type_servicio', icon: '🥗' },
-    'plan-combinado': { nameKey: 'catalog.plan_combinado', typeKey: 'catalog.type_servicio', icon: '✨' },
-    'clase-prueba': { nameKey: 'catalog.clase_prueba', typeKey: 'catalog.type_consulta', icon: '🎁' },
+    'plan-principiante': { nameKey: 'catalog.plan_principiante', typeKey: 'catalog.type_plan', icon: '' },
+    'plan-intermedio': { nameKey: 'catalog.plan_intermedio', typeKey: 'catalog.type_plan', icon: '' },
+    'plan-avanzado': { nameKey: 'catalog.plan_avanzado', typeKey: 'catalog.type_plan', icon: '' },
+    'servicio-pilates': { nameKey: 'catalog.servicio_pilates', typeKey: 'catalog.type_servicio', icon: '' },
+    'servicio-nutricion': { nameKey: 'catalog.servicio_nutricion', typeKey: 'catalog.type_servicio', icon: '' },
+    'plan-combinado': { nameKey: 'catalog.plan_combinado', typeKey: 'catalog.type_servicio', icon: '' },
+    'clase-prueba': { nameKey: 'catalog.clase_prueba', typeKey: 'catalog.type_consulta', icon: '' },
 };
 
 const WHATSAPP_NUMBER = '393891131525';
@@ -115,7 +115,7 @@ function renderCartList() {
         const row = document.createElement('div');
         row.className = 'cart-item';
         row.innerHTML = `
-            <span class="cart-item-icon">${item.icon}</span>
+            
             <div class="cart-item-info">
                 <span class="cart-item-name">${t(item.nameKey)}</span>
                 <span class="cart-item-type">${t(item.typeKey)}</span>
@@ -159,7 +159,7 @@ function buildSummaryLines() {
     return cartItems
         .map(id => CATALOG[id])
         .filter(Boolean)
-        .map(item => `• ${item.icon} ${t(item.nameKey)} (${t(item.typeKey)})`);
+        .map(item => `• ${t(item.nameKey)} (${t(item.typeKey)})`);
 }
 
 // Toggle formulario dentro del carrito
@@ -234,19 +234,19 @@ async function sendWhatsappWithPlanData(planPrincipal, planDias, planDuracion, p
 
         // Resumen simple del plan
         const planName = planPrincipal.charAt(0).toUpperCase() + planPrincipal.slice(1);
-        publicMessage += `📋 *Mi Interés:*\n`;
+        publicMessage += `*Mi Interés:*\n`;
         publicMessage += `Plan ${planName}\n`;
         publicMessage += `${planDias} días/semana - ${planDuracion} min sesión\n`;
 
         // Modalidad presencial
         if (cartPresencial.checked) {
-            publicMessage += `\n📍 ${t('cart.whatsapp_presencial_line')}`;
+            publicMessage += `\n${t('cart.whatsapp_presencial_line')}`;
         }
 
         // Comentarios del cliente
         const note = cartNote.value.trim();
         if (note) {
-            publicMessage += `\n\n💬 *COMENTARIOS:*\n${note}`;
+            publicMessage += `\n\n*COMENTARIOS:*\n${note}`;
         }
 
         // NO incluir ID ni link del panel en el mensaje público
@@ -306,7 +306,7 @@ async function sendWhatsappWithPlanData(planPrincipal, planDias, planDuracion, p
             document.getElementById('cart-form-content').style.display = 'none';
             renderAll();
             closeDrawer();
-            alert('✅ Consulta enviada. Abre WhatsApp para confirmar.');
+            alert('Consulta enviada. Abre WhatsApp para confirmar.');
         }, 500);
 
     } catch (error) {
