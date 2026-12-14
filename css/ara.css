@@ -108,6 +108,17 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--sand),transparent);animation:cue 2.4s var(--ease-io) infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
+/* hero a todo el ancho en computadora */
+@media (min-width:861px){
+  .hero-grid.wrap{max-width:none;padding-left:max(clamp(24px,5.5vw,110px),env(safe-area-inset-left));padding-right:max(clamp(24px,4vw,80px),env(safe-area-inset-right));grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,4vw,90px)}
+  .hero-title{font-size:clamp(58px,8.2vw,168px)}
+  .hero-lead{max-width:600px;font-size:clamp(16px,1.2vw,20px)}
+  .hero-visual{width:auto;justify-self:end}
+  .arch{height:min(calc(100svh - 160px),940px);width:auto;aspect-ratio:4/5}
+  .breath{left:-64px;bottom:12%}
+  .nav-in{max-width:none;padding-left:max(clamp(24px,5.5vw,110px),env(safe-area-inset-left));padding-right:max(clamp(24px,4vw,80px),env(safe-area-inset-right))}
+}
+
 /* ── banda que se abre ── */
 .band{position:relative;height:220vh;background:var(--forest)}
 .band-sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
@@ -375,6 +386,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
   .hero-meta{display:none}
   .scroll-cue{display:none}
   .band{height:180vh}
+  .band-media{background:var(--forest)}
+  .band-video{object-fit:contain;transform:none}
+  .band-sticky{place-items:end center}
+  .band-copy{padding-bottom:calc(9vh + env(safe-area-inset-bottom))}
+  .band-shade{background:linear-gradient(180deg,transparent 55%,rgba(21,28,23,.6))}
   .sobre-grid{grid-template-columns:1fr}
   .contacto-grid{grid-template-columns:1fr}
   .viewer-prev{left:6px;top:auto;bottom:-70px}.viewer-next{right:6px;top:auto;bottom:-70px}

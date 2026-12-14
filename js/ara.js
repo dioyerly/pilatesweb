@@ -129,7 +129,13 @@
   window.addEventListener('resize', () => { sizeOrbit(); onScroll(); });
 
   /* ── videos: cargar al acercarse, pausar fuera de pantalla ── */
-  function loadVideo(v) { if (v.dataset.src && !v.src) { v.src = v.dataset.src; v.load(); } }
+  function loadVideo(v) {
+    if (v.dataset.src && !v.src) {
+      const m = v.dataset.srcM && window.innerWidth < 861;
+      if (m && v.dataset.posterM) v.poster = v.dataset.posterM;
+      v.src = m ? v.dataset.srcM : v.dataset.src; v.load();
+    }
+  }
   const play = v => { loadVideo(v); const p = v.play(); if (p) p.catch(() => {}); };
   const vidObs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) play(e.target); else e.target.pause(); });
