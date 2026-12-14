@@ -1,998 +1,183 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Privado - Ara Trainer</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <style>
-        body { background: #f5f5f5; }
-        .admin-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-        .admin-card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 20px;
-        }
-        .admin-header h1 {
-            margin: 0;
-            color: var(--primary);
-        }
-        .consultation-id {
-            background: #f0f0f0;
-            padding: 10px 15px;
-            border-radius: 6px;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text-dark);
-        }
-        .form-group select,
-        .form-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        .consultation-details {
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary);
-            margin-bottom: 20px;
-        }
-        .consultation-details h3 {
-            margin-top: 0;
-            color: var(--primary);
-        }
-        .consultation-item {
-            padding: 8px 0;
-            color: var(--text-gray);
-        }
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 30px;
-        }
-        .btn-group button {
-            flex: 1;
-        }
-        .error {
-            background: #fee;
-            color: #c33;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-left: 4px solid #c33;
-        }
-        .success {
-            background: #efe;
-            color: #3c3;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-left: 4px solid #3c3;
-        }
-        .lock-icon {
-            font-size: 12px;
-            padding: 3px 8px;
-            background: var(--primary);
-            color: white;
-            border-radius: 4px;
-            margin-left: 10px;
-        }
-        #plan-select:disabled {
-            background-color: #f0f0f0;
-            color: #666;
-            cursor: not-allowed;
-            opacity: 0.8;
-        }
-        #plan-select:disabled::after {
-            content: ' 🔒';
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel privado · Ara Trainer</title>
+<meta name="theme-color" content="#151c17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css?v=1">
 </head>
 <body>
-    <div class="admin-container">
-        <div class="admin-header">
-            <div>
-                <h1>🎯 Panel de Respuesta</h1>
-                <p style="margin: 5px 0 0 0; color: var(--text-gray); font-size: 14px;">Genera el plan personalizado para el cliente</p>
-            </div>
-            <div style="display: flex; gap: 10px;">
-                <button id="back-button" onclick="backToList()" class="btn btn-secondary" style="display: none;">📋 Volver a consultas</button>
-                <button onclick="logout()" class="btn btn-secondary">← Cerrar sesión</button>
-            </div>
-        </div>
 
-        <div id="error-message" class="error" style="display: none;"></div>
-        <div id="success-message" class="success" style="display: none;"></div>
+<!-- ACCESO -->
+<section class="login" id="viewLogin" hidden>
+  <div class="login-art">
+    <div class="login-brand notranslate" translate="no">ARA <span>TRAINER</span></div>
+    <div class="login-arch"><img src="assets/video/hero-m.jpg" alt=""></div>
+    <p class="login-quote">Panel privado de consultas y propuestas.</p>
+  </div>
+  <div class="login-box">
+    <form id="loginForm" class="login-form" novalidate>
+      <p class="kicker">Acceso privado</p>
+      <h1>Hola, <em>Ara.</em></h1>
+      <p class="muted">Entra con el email y la contraseña de tu cuenta de administración.</p>
+      <label class="field"><span>Email</span><input type="email" id="loginEmail" autocomplete="username" required></label>
+      <label class="field"><span>Contraseña</span><input type="password" id="loginPass" autocomplete="current-password" required></label>
+      <p class="form-msg" id="loginMsg" role="alert"></p>
+      <button class="btn btn-dark" type="submit" id="loginBtn">Entrar</button>
+      <button class="link" type="button" id="forgotBtn">Olvidé mi contraseña</button>
+    </form>
+  </div>
+</section>
 
-        <!-- Detalles de la Consulta -->
-        <div class="admin-card" id="consultation-card" style="display: none;">
-            <h2>Consulta #<span id="consultation-id-display"></span></h2>
+<!-- CARGANDO -->
+<div class="boot" id="viewBoot"><span class="spinner"></span></div>
 
-            <div class="consultation-details">
-                <h3>Lo que solicitó el cliente:</h3>
-                <div id="consultation-items"></div>
-                <div id="consultation-presencial"></div>
-                <div id="consultation-note"></div>
-            </div>
-        </div>
-
-        <!-- Formulario para generar PDF -->
-        <div class="admin-card" id="form-card" style="display: none;">
-            <h2>📋 Generar Plan Personalizado</h2>
-
-            <div class="form-group">
-                <label for="plan-select">Plan Principal *</label>
-                <select id="plan-select" required>
-                    <option value="">-- Selecciona un plan --</option>
-                    <option value="principiante">Plan Principiante - Iniciación en Pilates</option>
-                    <option value="intermedio">Plan Intermedio - Progresión Completa</option>
-                    <option value="avanzado">Plan Avanzado - Especialización</option>
-                </select>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="days-select">Días por Semana *</label>
-                    <select id="days-select" required>
-                        <option value="">-- Selecciona --</option>
-                        <option value="2">2 días por semana</option>
-                        <option value="3">3 días por semana</option>
-                        <option value="4">4 días por semana</option>
-                        <option value="5">5 días por semana</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="duration-select">Duración de Sesión *</label>
-                    <select id="duration-select" required>
-                        <option value="">-- Selecciona --</option>
-                        <option value="30">30 minutos</option>
-                        <option value="45">45 minutos</option>
-                        <option value="60">60 minutos</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="exercise-type-select">Tipo de Ejercicios *</label>
-                <select id="exercise-type-select" required>
-                    <option value="">-- Selecciona --</option>
-                    <option value="mat">Pilates Mat (sin equipos)</option>
-                    <option value="reformer">Pilates Reformer</option>
-                    <option value="mixed">Mixto (Mat + Reformer)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="goals-select">Objetivo Principal *</label>
-                <select id="goals-select" required>
-                    <option value="">-- Selecciona --</option>
-                    <option value="weight-loss">Pérdida de peso y tonificación</option>
-                    <option value="strength">Aumento de fuerza y resistencia</option>
-                    <option value="flexibility">Flexibilidad y movilidad</option>
-                    <option value="posture">Corrección postural</option>
-                    <option value="general">Bienestar general</option>
-                </select>
-            </div>
-
-            <!-- Datos del Cliente (Pre-llenados) -->
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="weight-input">Peso (kg)</label>
-                    <input type="number" id="weight-input" placeholder="Ej: 70" min="30" max="200" readonly style="background: #f5f5f5;">
-                </div>
-
-                <div class="form-group">
-                    <label for="height-input">Altura (cm)</label>
-                    <input type="number" id="height-input" placeholder="Ej: 170" min="120" max="230" readonly style="background: #f5f5f5;">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="notes-input">Notas Adicionales (Opcional)</label>
-                <textarea id="notes-input" rows="3" placeholder="Ej: lesiones previas, limitaciones, preferencias..."></textarea>
-            </div>
-
-            <!-- Días Disponibles -->
-            <div style="background: #f9f6f0; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #d4c88e;">
-                <h3 style="margin-top: 0; color: var(--primary);">📅 Tus Días Disponibles</h3>
-                <p style="font-size: 13px; color: #666; margin: 0 0 15px 0;">Selecciona los días que estás disponible para dar clases</p>
-
-                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;">
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
-                        <input type="checkbox" id="day-lunes" value="Lunes"> Lunes
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
-                        <input type="checkbox" id="day-martes" value="Martes"> Martes
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
-                        <input type="checkbox" id="day-miercoles" value="Miércoles"> Miércoles
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
-                        <input type="checkbox" id="day-jueves" value="Jueves"> Jueves
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
-                        <input type="checkbox" id="day-viernes" value="Viernes"> Viernes
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
-                        <input type="checkbox" id="day-sabado" value="Sábado"> Sábado
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
-                        <input type="checkbox" id="day-domingo" value="Domingo"> Domingo
-                    </label>
-                </div>
-            </div>
-
-            <!-- Sección de Cotización -->
-            <div style="background: #f9f6f0; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #d4c88e;">
-                <h3 style="margin-top: 0; color: var(--primary);">💰 Cotización</h3>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="hourly-rate">Tarifa por Hora ($) *</label>
-                        <input type="number" id="hourly-rate" placeholder="Ej: 50" min="1" step="5" value="50">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="discount-percent">Descuento (%) - Editable</label>
-                        <input type="number" id="discount-percent" placeholder="0" min="0" max="100" step="1" value="">
-                    </div>
-                </div>
-
-                <button onclick="calculateQuote()" class="btn btn-secondary" style="width: 100%; margin-bottom: 15px;">🧮 Calcular Cotización</button>
-
-                <div id="quote-display" style="display: none;">
-                    <div style="border-top: 1px solid #d4c88e; padding-top: 15px;">
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px;">
-                            <span>Sesiones/mes:</span>
-                            <span id="sessions-per-month">-</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px;">
-                            <span>Horas/mes:</span>
-                            <span id="hours-per-month">-</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 14px;">
-                            <span>Valor sin descuento:</span>
-                            <span id="subtotal">-</span>
-                        </div>
-                        <div id="discount-display" style="display: none; margin-bottom: 15px;">
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; color: #c33;">
-                                <span>Descuento (<span id="discount-percent-display">0</span>%):</span>
-                                <span id="discount-amount">-</span>
-                            </div>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; border-top: 2px solid #d4c88e; padding-top: 10px; font-weight: bold; font-size: 16px;">
-                            <span>TOTAL:</span>
-                            <span id="total-amount" style="color: var(--primary);">-</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="btn-group">
-                <button onclick="generatePDF()" class="btn btn-primary">📥 Descargar PDF</button>
-                <button onclick="clearForm()" class="btn btn-secondary">🔄 Limpiar</button>
-            </div>
-        </div>
-
-        <!-- Panel de Login (si no hay ID) -->
-        <div class="admin-card" id="login-card">
-            <h2>🔐 Acceso Seguro <span class="lock-icon">PRIVADO</span></h2>
-            <p>Ingresa tu contraseña para acceder al panel privado.</p>
-
-            <div class="form-group">
-                <label for="password-input">Contraseña:</label>
-                <input type="password" id="password-input" placeholder="Ingresa contraseña">
-            </div>
-
-            <button onclick="checkPassword()" class="btn btn-primary">Acceder</button>
-        </div>
-
-        <!-- Panel de Histórico de Consultas -->
-        <div class="admin-card" id="history-card" style="display: none;">
-            <h2>📋 Consultas Recibidas</h2>
-            <p>Selecciona una consulta para generar el plan personalizado.</p>
-
-            <div id="consultations-list"></div>
-        </div>
+<!-- PANEL -->
+<div class="app" id="viewApp" hidden>
+  <header class="top">
+    <a class="brand notranslate" translate="no" href="index.html" target="_blank" rel="noopener">ARA <span>TRAINER</span></a>
+    <span class="top-tag">Panel</span>
+    <div class="top-right">
+      <span class="who" id="whoEmail"></span>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Cerrar sesión</button>
     </div>
-
-    <script type="module">
-        import { getConsultation, updateConsultation, getAllConsultations } from './js/firebase-config.js';
-
-        // Contraseña simple (considera cambiarla)
-        const ADMIN_PASSWORD = 'ara2024';
-
-        let currentConsultationId = null;
-        let currentConsultation = null;
-
-        // Obtener ID de la URL
-        function getConsultationIdFromURL() {
-            const params = new URLSearchParams(window.location.search);
-            return params.get('id');
-        }
-
-        // Verificar contraseña
-        window.checkPassword = async () => {
-            const password = document.getElementById('password-input').value;
-
-            if (password === ADMIN_PASSWORD) {
-                // Guardar sesión con timestamp (válida por 24 horas)
-                const sessionData = {
-                    verified: true,
-                    timestamp: Date.now()
-                };
-                localStorage.setItem('admin-session', JSON.stringify(sessionData));
-                await loadAllConsultations();
-            } else {
-                showError('Contraseña incorrecta');
-                document.getElementById('password-input').value = '';
-            }
-        };
-
-        // Cargar todas las consultas
-        async function loadAllConsultations() {
-            try {
-                const consultations = await getAllConsultations();
-
-                document.getElementById('login-card').style.display = 'none';
-                document.getElementById('history-card').style.display = 'block';
-
-                const listEl = document.getElementById('consultations-list');
-                listEl.innerHTML = '';
-
-                if (consultations.length === 0) {
-                    listEl.innerHTML = '<p style="color: #999; text-align: center;">No hay consultas aún</p>';
-                    return;
-                }
-
-                consultations.forEach((consultation) => {
-                    const card = document.createElement('div');
-                    card.className = 'consultation-card';
-                    card.style.cssText = `
-                        background: #f9f9f9;
-                        padding: 15px;
-                        border-radius: 8px;
-                        border-left: 4px solid var(--primary);
-                        margin-bottom: 10px;
-                        cursor: pointer;
-                        transition: all 0.3s;
-                    `;
-
-                    const itemsList = consultation.items.join(', ');
-                    const status = consultation.status === 'completed' ? '✅ Completada' : '⏳ Pendiente';
-                    const date = consultation.createdAt?.toDate?.()?.toLocaleDateString('es-AR') || 'Fecha no disponible';
-
-                    card.innerHTML = `
-                        <div style="display: flex; justify-content: space-between; align-items: start;">
-                            <div style="flex: 1;">
-                                <strong style="color: var(--primary);">${consultation.consultationId}</strong>
-                                <p style="margin: 5px 0; font-size: 12px; color: #999;">${date}</p>
-                                <p style="margin: 5px 0; font-size: 13px;">${itemsList}</p>
-                            </div>
-                            <span style="background: ${consultation.status === 'completed' ? '#efe' : '#fef'};
-                                        color: ${consultation.status === 'completed' ? '#3c3' : '#999'};
-                                        padding: 5px 10px; border-radius: 4px; font-size: 11px;">
-                                ${status}
-                            </span>
-                        </div>
-                    `;
-
-                    card.addEventListener('click', () => selectConsultation(consultation));
-                    listEl.appendChild(card);
-                });
-
-            } catch (error) {
-                showError('Error al cargar consultas: ' + error.message);
-            }
-        }
-
-        // Seleccionar una consulta
-        function selectConsultation(consultation) {
-            currentConsultationId = consultation.consultationId;
-            currentConsultation = consultation;
-
-            document.getElementById('history-card').style.display = 'none';
-            document.getElementById('form-card').style.display = 'block';
-            document.getElementById('consultation-card').style.display = 'block';
-            document.getElementById('back-button').style.display = 'block';
-
-            displayConsultation();
-        }
-
-        // Cargar consulta específica por ID en URL
-        async function loadConsultation() {
-            const adminSessionStr = localStorage.getItem('admin-session');
-
-            // Parsear la sesión (puede ser string antiguo 'true' o JSON)
-            let adminSession = false;
-            if (adminSessionStr) {
-                try {
-                    const sessionData = JSON.parse(adminSessionStr);
-                    adminSession = sessionData.verified === true;
-                } catch (e) {
-                    // Fallback para sesiones antiguas guardadas como 'true'
-                    adminSession = adminSessionStr === 'true';
-                }
-            }
-
-            // Si no hay sesión válida, mostrar login
-            if (!adminSession) {
-                document.getElementById('login-card').style.display = 'block';
-                document.getElementById('history-card').style.display = 'none';
-                document.getElementById('form-card').style.display = 'none';
-                document.getElementById('consultation-card').style.display = 'none';
-                return;
-            }
-
-            currentConsultationId = getConsultationIdFromURL();
-
-            if (!currentConsultationId) {
-                // Si no hay ID, cargar histórico
-                await loadAllConsultations();
-                return;
-            }
-
-            try {
-                currentConsultation = await getConsultation(currentConsultationId);
-
-                if (!currentConsultation) {
-                    showError('Consulta no encontrada');
-                    return;
-                }
-
-                document.getElementById('login-card').style.display = 'none';
-                document.getElementById('form-card').style.display = 'block';
-                document.getElementById('consultation-card').style.display = 'block';
-                document.getElementById('back-button').style.display = 'block';
-
-                // Mostrar detalles de la consulta
-                displayConsultation();
-
-            } catch (error) {
-                showError('Error al cargar la consulta: ' + error.message);
-            }
-        }
-
-        // Mostrar detalles de la consulta y pre-llenar formulario
-        function displayConsultation() {
-            document.getElementById('consultation-id-display').textContent = currentConsultationId;
-
-            const itemLabels = {
-                'plan-principiante': '🌱 Plan Principiante',
-                'plan-intermedio': '💪 Plan Intermedio',
-                'plan-avanzado': '⭐ Plan Avanzado',
-                'servicio-pilates': '🧘‍♀️ Servicio Pilates Online',
-                'servicio-nutricion': '🥗 Asesoría Nutricional',
-                'plan-combinado': '✨ Planes Combinados',
-                'clase-prueba': '🎁 Clase de Prueba'
-            };
-
-            const itemsHtml = currentConsultation.items.map((item, idx) =>
-                `<div class="consultation-item">✓ ${itemLabels[item] || item}</div>`
-            ).join('');
-
-            document.getElementById('consultation-items').innerHTML = itemsHtml;
-
-            if (currentConsultation.presencial) {
-                document.getElementById('consultation-presencial').innerHTML =
-                    '<div class="consultation-item">📍 Prefiere modalidad presencial</div>';
-            }
-
-            if (currentConsultation.note) {
-                document.getElementById('consultation-note').innerHTML =
-                    `<div class="consultation-item"><strong>Comentario:</strong> "${currentConsultation.note}"</div>`;
-            }
-
-            // PRE-LLENAR FORMULARIO con datos del cliente
-            // Detectar automáticamente el plan basado en los items del carrito
-            if (currentConsultation.items && Array.isArray(currentConsultation.items)) {
-                const planItem = currentConsultation.items.find(item =>
-                    item.includes('plan-principiante') ||
-                    item.includes('plan-intermedio') ||
-                    item.includes('plan-avanzado')
-                );
-                if (planItem) {
-                    const detectedPlan = planItem.replace('plan-', '');
-                    document.getElementById('plan-select').value = detectedPlan;
-                    // Hacer read-only ya que es lo que el cliente eligió
-                    document.getElementById('plan-select').disabled = true;
-                }
-            }
-            // Fallback si no se detectó automáticamente
-            else if (currentConsultation.plan) {
-                document.getElementById('plan-select').value = currentConsultation.plan;
-            }
-            if (currentConsultation.dias) {
-                document.getElementById('days-select').value = currentConsultation.dias;
-            }
-            if (currentConsultation.duracion) {
-                document.getElementById('duration-select').value = currentConsultation.duracion;
-            }
-            if (currentConsultation.ejercicios) {
-                // Mapear formato guardado a opciones del select
-                const exerciseTypeMap = {
-                    'mat': 'mat',
-                    'reformer': 'reformer',
-                    'mixto': 'mixed',
-                    'mixed': 'mixed'
-                };
-                const exerciseValue = exerciseTypeMap[currentConsultation.ejercicios] || currentConsultation.ejercicios;
-                document.getElementById('exercise-type-select').value = exerciseValue;
-            }
-            if (currentConsultation.objetivo) {
-                document.getElementById('goals-select').value = currentConsultation.objetivo;
-            }
-            if (currentConsultation.peso) {
-                document.getElementById('weight-input').value = currentConsultation.peso;
-            }
-            if (currentConsultation.altura) {
-                document.getElementById('height-input').value = currentConsultation.altura;
-            }
-            if (currentConsultation.notasPersonalizacion) {
-                document.getElementById('notes-input').value = currentConsultation.notasPersonalizacion;
-            }
-        }
-
-        // Importar ejercicios
-        const { EJERCICIOS_DB, OBJETIVOS_INFO, HORARIOS_RECOMENDADOS } = await import('./js/ejercicios.js');
-
-        // Calcular cotización
-        window.calculateQuote = () => {
-            const days = parseInt(document.getElementById('days-select').value);
-            const duration = parseInt(document.getElementById('duration-select').value);
-            const hourlyRate = parseFloat(document.getElementById('hourly-rate').value);
-            const discountPercent = parseFloat(document.getElementById('discount-percent').value);
-
-            if (!days || !duration || !hourlyRate) {
-                showError('Completa Días, Duración y Tarifa para calcular');
-                return;
-            }
-
-            // Detectar si hay Asesoría Nutricional en los items
-            const hasNutrition = currentConsultation && currentConsultation.items &&
-                                currentConsultation.items.some(item => item.includes('servicio-nutricion') || item.includes('plan-combinado'));
-            const nutritionPrice = hasNutrition ? 60 : 0;
-
-            // Cálculo: sesiones/mes (aproximado 4 semanas)
-            const sessionsPerMonth = days * 4;
-            const durationInHours = duration / 60;
-            const hoursPerMonth = sessionsPerMonth * durationInHours;
-            const pilatesSubtotal = hoursPerMonth * hourlyRate;
-            const subtotal = pilatesSubtotal + nutritionPrice;
-            const discountAmount = subtotal * (discountPercent / 100);
-            const total = subtotal - discountAmount;
-
-            // Mostrar cotización
-            document.getElementById('sessions-per-month').textContent = sessionsPerMonth;
-            document.getElementById('hours-per-month').textContent = hoursPerMonth.toFixed(1);
-
-            // Mostrar desglose si hay nutrición
-            let subtotalText = `$${subtotal.toFixed(2)}`;
-            if (hasNutrition) {
-                subtotalText = `$${pilatesSubtotal.toFixed(2)} (pilates) + $${nutritionPrice} (nutricion)`;
-            }
-            document.getElementById('subtotal').textContent = subtotalText;
-            document.getElementById('total-amount').textContent = `$${total.toFixed(2)}`;
-
-            if (discountPercent > 0) {
-                document.getElementById('discount-display').style.display = 'block';
-                document.getElementById('discount-percent-display').textContent = discountPercent;
-                document.getElementById('discount-amount').textContent = `-$${discountAmount.toFixed(2)}`;
-            } else {
-                document.getElementById('discount-display').style.display = 'none';
-            }
-
-            document.getElementById('quote-display').style.display = 'block';
-        };
-
-
-        // Generar PDF
-        window.generatePDF = async () => {
-            const plan = document.getElementById('plan-select').value;
-            const days = document.getElementById('days-select').value;
-            const duration = document.getElementById('duration-select').value;
-            const exerciseType = document.getElementById('exercise-type-select').value;
-            const goals = document.getElementById('goals-select').value;
-            const weight = document.getElementById('weight-input').value;
-            const height = document.getElementById('height-input').value;
-            const notes = document.getElementById('notes-input').value;
-
-            if (!plan || !days || !duration || !exerciseType || !goals) {
-                showError('Por favor completa todos los campos requeridos (*)');
-                return;
-            }
-
-            if (!window.jspdf) {
-                showError('jsPDF no está disponible');
-                return;
-            }
-
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            const pageWidth = doc.internal.pageSize.getWidth();
-            const marginX = 20;
-            const marginR = pageWidth - 20;
-            let y = 20;
-
-            // COLORES
-            const colorPrimary = [22, 163, 74]; // #16a34a verde
-            const colorDark = [31, 41, 55]; // #1f2937 gris oscuro
-            const colorGold = [212, 200, 142]; // #d4c88e dorado
-            const colorGray = [107, 114, 128]; // #6b7280 gris
-            const colorBorder = [229, 231, 235]; // #e5e7eb gris muy claro
-
-            // FUNCIONES AUXILIARES
-            const addSeparator = () => {
-                doc.setDrawColor(...colorBorder);
-                doc.setLineWidth(0.5);
-                doc.line(marginX, y, marginR, y);
-                y += 8;
-            };
-
-            const addSectionTitle = (emoji, title) => {
-                y += 12; // Espacio antes
-                doc.setFont(undefined, 'bold');
-                doc.setFontSize(14);
-                doc.setTextColor(...colorPrimary);
-                doc.text(`${emoji} ${title}`, marginX, y);
-                y += 10;
-            };
-
-            // HEADER
-            doc.setFont(undefined, 'bold');
-            doc.setFontSize(32);
-            doc.setTextColor(...colorGold);
-            doc.text('ARA TRAINER', marginX, y);
-            y += 12;
-
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(11);
-            doc.setTextColor(...colorDark);
-            doc.text('Tu Plan Personalizado de Transformación', marginX, y);
-            y += 4;
-            doc.setFontSize(10);
-            doc.setTextColor(...colorGray);
-            doc.text('Pilates Online + Nutrición', marginX, y);
-            y += 14;
-
-            // LÍNEA DECORATIVA
-            addSeparator();
-
-            // NIVEL 1: GANCHO EMOCIONAL
-            addSectionTitle('🎯', 'Tu Transformación Comienza Aquí');
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(11);
-            doc.setTextColor(...colorDark);
-            const introText = `Este plan es 100% TUYO. No es genérico. Cada ejercicio, cada día, cada semana ha sido planificado ESPECÍFICAMENTE para ti, tus objetivos y tu disponibilidad.`;
-            const introLines = doc.splitTextToSize(introText, 155);
-            doc.text(introLines, marginX + 2, y);
-            y += introLines.length * 5.5 + 10;
-
-            // NIVEL 2: TU PLAN
-            addSectionTitle('🌱', 'Tu Plan de Entrenamiento');
-
-            const planLabel = plan === 'principiante' ? 'Principiante' : plan === 'intermedio' ? 'Intermedio' : 'Avanzado';
-            const planEmoji = plan === 'principiante' ? '🌱' : plan === 'intermedio' ? '💪' : '⭐';
-            const planDesc = {
-                'principiante': '¿Comienzas en pilates? Perfecto. En 4-6 semanas verás cambios reales.',
-                'intermedio': '¿Ya practicas pilates? Ahora viene la transformación. Visible en 2-4 semanas.',
-                'avanzado': '¿Buscas especialización? Esto es para ti. Resultados máximos en 1-2 semanas.'
-            };
-
-            doc.setFont(undefined, 'bold');
-            doc.setFontSize(12);
-            doc.setTextColor(...colorGold);
-            doc.text(`${planEmoji} Plan ${planLabel}`, marginX + 2, y);
-            y += 7;
-
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorGray);
-            doc.text(planDesc[plan], marginX + 2, y);
-            y += 7;
-
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorDark);
-            doc.text(`• ${days} días/semana  |  ${duration} minutos/sesión`, marginX + 2, y);
-            y += 5;
-
-            const exerciseLabel = exerciseType === 'mat' ? 'Pilates Mat (sin equipos)' : exerciseType === 'reformer' ? 'Pilates Reformer' : 'Mixto (Mat + Reformer)';
-            doc.text(`• Tipo: ${exerciseLabel}`, marginX + 2, y);
-            y += 5;
-
-            const goalsLabel = OBJETIVOS_INFO[goals]?.titulo || goals;
-            doc.text(`• Objetivo: ${goalsLabel}`, marginX + 2, y);
-            y += 10;
-
-            // NIVEL 3: DISPONIBILIDAD
-            const selectedDays = [];
-            ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'].forEach(day => {
-                const checkbox = document.getElementById(`day-${day}`);
-                if (checkbox && checkbox.checked) {
-                    selectedDays.push(checkbox.value);
-                }
-            });
-
-            if (selectedDays.length > 0) {
-                addSectionTitle('📅', 'Disponibilidad');
-                doc.setFont(undefined, 'normal');
-                doc.setFontSize(10);
-                doc.setTextColor(...colorDark);
-                doc.text(selectedDays.join(', '), marginX + 2, y);
-                y += 10;
-            }
-
-            // NIVEL 5: INVERSIÓN
-            const hourlyRate = parseFloat(document.getElementById('hourly-rate').value) || 50;
-            const discountPercent = parseFloat(document.getElementById('discount-percent').value) || 0;
-            const daysNum = parseInt(days);
-            const durationNum = parseInt(duration);
-            const sessionsPerMonth = daysNum * 4;
-            const durationInHours = durationNum / 60;
-            const hoursPerMonth = sessionsPerMonth * durationInHours;
-            const pilatesSubtotal = hoursPerMonth * hourlyRate;
-
-            const hasNutrition = currentConsultation && currentConsultation.items &&
-                                currentConsultation.items.some(item => item.includes('servicio-nutricion') || item.includes('plan-combinado'));
-            const nutritionPrice = hasNutrition ? 60 : 0;
-            const subtotal = pilatesSubtotal + nutritionPrice;
-            const discountAmount = subtotal * (discountPercent / 100);
-            const total = subtotal - discountAmount;
-
-            addSectionTitle('💰', 'Tu Inversión en Transformación');
-
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorDark);
-            doc.text(`• Sesiones Pilates: ${sessionsPerMonth} × $${(hourlyRate * durationInHours).toFixed(2)} = $${pilatesSubtotal.toFixed(2)}/mes`, marginX + 2, y);
-            y += 5;
-
-            if (hasNutrition) {
-                doc.text(`• Asesoría Nutricional: $${nutritionPrice}/mes`, marginX + 2, y);
-                y += 5;
-            }
-
-            doc.setFont(undefined, 'bold');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorGray);
-            doc.text(`Subtotal: $${subtotal.toFixed(2)}`, marginX + 2, y);
-            y += 6;
-
-            if (discountPercent > 0) {
-                doc.setTextColor(220, 53, 69);
-                doc.text(`Descuento (${discountPercent}%): -$${discountAmount.toFixed(2)}`, marginX + 2, y);
-                y += 6;
-            }
-
-            addSeparator();
-
-            doc.setFont(undefined, 'bold');
-            doc.setFontSize(13);
-            doc.setTextColor(...colorGold);
-            doc.text(`Total mensual: $${total.toFixed(2)}`, marginX + 2, y);
-            y += 12;
-
-            // NIVEL 4: RESULTADOS (EL VENDEDOR)
-            addSectionTitle('✨', 'Lo que Verás (Resultados Reales)');
-
-            const resultsByWeek = {
-                'principiante': [
-                    'Semana 1-2: Conexión cuerpo-mente. Postura notablemente mejor.',
-                    'Semana 3-4: Cambios visibles. Ropa te queda diferente.',
-                    'Mes 2: Brazos y core más definidos. Mayor energía.'
-                ],
-                'intermedio': [
-                    'Semana 1-2: Músculos activados intensamente. Más energía en el día.',
-                    'Semana 3-4: Brazos y glúteos tonificados. Cambios evidentes.',
-                    'Mes 2: Transformación física notoria. La familia lo nota.'
-                ],
-                'avanzado': [
-                    'Semana 1: Cuerpo redefiniendo rápidamente. Resultados claros.',
-                    'Semana 2: Cambios visibles. Confianza por las nubes.',
-                    'Mes 1: Transformación casi completa. Te reconoces en el espejo.'
-                ]
-            };
-
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorDark);
-            (resultsByWeek[plan] || resultsByWeek['principiante']).forEach(r => {
-                doc.text(`• ${r}`, marginX + 2, y);
-                y += 6;
-            });
-            y += 8;
-
-            // BENEFICIOS
-            addSectionTitle('✓', 'Esto Incluye Tu Plan');
-
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorDark);
-            const benefits = [
-                `${sessionsPerMonth} sesiones de pilates en vivo`,
-                'Acceso a biblioteca de ejercicios 24/7',
-                'Plan personalizado según tu objetivo',
-                'Seguimiento mensual de tu progreso',
-                'Soporte vía email y WhatsApp'
-            ];
-            benefits.forEach(b => {
-                doc.text(`• ${b}`, marginX + 2, y);
-                y += 5;
-            });
-            y += 8;
-
-            // NUEVA PÁGINA SI ES NECESARIO
-            if (y > 240) {
-                doc.addPage();
-                y = 20;
-            }
-
-            // NIVEL 6: ACCIÓN (CTA)
-            addSectionTitle('🚀', 'Comienza Tu Transformación Hoy');
-
-            doc.setFont(undefined, 'bold');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorDark);
-
-            doc.text('1️⃣  Elige tu horario', marginX + 2, y);
-            y += 5;
-            doc.text('2️⃣  Confirma el pago ($' + total.toFixed(2) + ')', marginX + 2, y);
-            y += 5;
-            doc.text('3️⃣  Recibe tu acceso + instrucciones', marginX + 2, y);
-            y += 5;
-            doc.text('4️⃣  Comienza en tu próxima semana', marginX + 2, y);
-            y += 12;
-
-            addSeparator();
-
-            doc.setFont(undefined, 'bold');
-            doc.setFontSize(11);
-            doc.setTextColor(...colorDark);
-            doc.text('¿Preguntas? Contactame sin compromiso:', marginX, y);
-            y += 8;
-
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(...colorPrimary);
-            doc.text('📱 WhatsApp: +39 389 1131525', marginX + 2, y);
-            doc.setTextColor(...colorGray);
-            doc.text('(respondo en 1 hora)', marginX + 2, y + 4);
-            y += 10;
-
-            doc.setTextColor(...colorDark);
-            doc.text('📧 Email: aranircamar1@gmail.com', marginX + 2, y);
-            y += 8;
-
-            // FOOTER
-            addSeparator();
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(8);
-            doc.setTextColor(...colorGray);
-            doc.text('ARA TRAINER | Transformación mediante Pilates Personalizado', marginX, doc.internal.pageSize.getHeight() - 10);
-
-            // Guardar PDF
-            const filename = `ara-trainer-plan-${plan}-${Date.now()}.pdf`;
-            doc.save(filename);
-
-            showSuccess('✅ PDF generado y descargado exitosamente');
-
-            // Obtener días disponibles
-            const availableDays = [];
-            ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'].forEach(day => {
-                const checkbox = document.getElementById(`day-${day}`);
-                if (checkbox && checkbox.checked) {
-                    availableDays.push(checkbox.value);
-                }
-            });
-
-            // Actualizar estado en Firebase
-            updateConsultation(currentConsultationId, {
-                status: 'completed',
-                plan: plan,
-                days: days,
-                duration: duration,
-                exerciseType: exerciseType,
-                goals: goals,
-                weight: weight,
-                height: height,
-                notes: notes,
-                discount: discountPercent,
-                hourlyRate: hourlyRate,
-                totalPrice: total,
-                availableDays: availableDays,
-                hasNutrition: hasNutrition,
-                pdfGenerated: true
-            });
-        };
-
-        // Limpiar formulario
-        window.clearForm = () => {
-            document.getElementById('plan-select').value = '';
-            document.getElementById('days-select').value = '';
-            document.getElementById('duration-select').value = '';
-            document.getElementById('exercise-type-select').value = '';
-            document.getElementById('goals-select').value = '';
-            document.getElementById('notes-input').value = '';
-        };
-
-        // Cerrar sesión
-        // Volver a la lista de consultas
-        window.backToList = async () => {
-            document.getElementById('consultation-card').style.display = 'none';
-            document.getElementById('form-card').style.display = 'none';
-            document.getElementById('history-card').style.display = 'block';
-            document.getElementById('back-button').style.display = 'none';
-            currentConsultationId = null;
-            currentConsultation = null;
-            // Recargar lista de consultas
-            await loadAllConsultations();
-        };
-
-        window.logout = () => {
-            localStorage.removeItem('admin-session');
-            window.location.href = window.location.origin;
-        };
-
-        // Mostrar errores
-        function showError(msg) {
-            const el = document.getElementById('error-message');
-            el.textContent = msg;
-            el.style.display = 'block';
-            setTimeout(() => el.style.display = 'none', 5000);
-        }
-
-        // Mostrar éxito
-        function showSuccess(msg) {
-            const el = document.getElementById('success-message');
-            el.textContent = msg;
-            el.style.display = 'block';
-            setTimeout(() => el.style.display = 'none', 5000);
-        }
-
-        // Verificar sesión al cargar
-        window.addEventListener('load', () => {
-            if (localStorage.getItem('admin-session')) {
-                loadConsultation();
-            }
-        });
-
-        // Enter para enviar contraseña
-        document.getElementById('password-input')?.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') window.checkPassword();
-        });
-    </script>
+  </header>
+
+  <!-- LISTA -->
+  <main class="list-view" id="viewList">
+    <div class="list-head">
+      <div>
+        <p class="kicker">Consultas</p>
+        <h2>Lo que <em>te pidieron.</em></h2>
+      </div>
+      <dl class="kpis">
+        <div><dt>Total</dt><dd id="kTotal">0</dd></div>
+        <div><dt>Pendientes</dt><dd id="kPending">0</dd></div>
+        <div><dt>En curso</dt><dd id="kProgress">0</dd></div>
+        <div><dt>Enviadas</dt><dd id="kDone">0</dd></div>
+      </dl>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="filterChips" role="tablist">
+        <button class="chip is-on" data-f="all">Todas</button>
+        <button class="chip" data-f="pending">Pendientes</button>
+        <button class="chip" data-f="in_progress">En curso</button>
+        <button class="chip" data-f="completed">Enviadas</button>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="searchInput" placeholder="Buscar por nombre, plan, objetivo o comentario"></label>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="emptyMsg" hidden>No hay consultas para mostrar.</p>
+  </main>
+
+  <!-- DETALLE -->
+  <main class="detail" id="viewDetail" hidden>
+    <button class="back" id="backBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a consultas</button>
+
+    <div class="detail-grid">
+      <!-- lo que pidió -->
+      <section class="panel req">
+        <div class="req-head">
+          <p class="kicker">Consulta</p>
+          <span class="pill" id="dStatusPill"></span>
+        </div>
+        <h2 id="dTitle">Consulta</h2>
+        <p class="muted small" id="dMeta"></p>
+        <div class="req-items" id="dItems"></div>
+        <dl class="facts" id="dFacts"></dl>
+        <div class="note" id="dNoteWrap" hidden><p class="label">Comentario del cliente</p><p id="dNote"></p></div>
+        <div class="note" id="dNotes2Wrap" hidden><p class="label">Notas (lesiones, limitaciones)</p><p id="dNotes2"></p></div>
+        <details class="msg"><summary>Mensaje que envió por WhatsApp</summary><pre id="dMsg"></pre></details>
+        <div class="status-row">
+          <label class="field inline"><span>Estado</span>
+            <select id="dStatus">
+              <option value="pending">Pendiente</option>
+              <option value="in_progress">En curso</option>
+              <option value="completed">Enviada</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- propuesta -->
+      <section class="panel prop">
+        <p class="kicker">Propuesta</p>
+        <h2>Arma el <em>plan y el presupuesto.</em></h2>
+
+        <div class="grid2">
+          <label class="field"><span>Nombre del cliente</span><input type="text" id="fName" placeholder="Opcional, aparece en el PDF"></label>
+          <label class="field"><span>Idioma del PDF</span>
+            <select id="fLang"><option value="es">Español</option><option value="it">Italiano</option></select>
+          </label>
+          <label class="field"><span>Plan</span>
+            <select id="fPlan"><option value="principiante">Principiante</option><option value="intermedio">Intermedio</option><option value="avanzado">Avanzado</option></select>
+          </label>
+          <label class="field"><span>Tipo de clase</span>
+            <select id="fType"><option value="mat">Pilates Mat</option><option value="reformer">Pilates Reformer</option><option value="mixed">Mixto (Mat + Reformer)</option></select>
+          </label>
+          <label class="field"><span>Días por semana</span>
+            <select id="fDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+          </label>
+          <label class="field"><span>Duración de la sesión</span>
+            <select id="fDur"><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60" selected>60 minutos</option><option value="90">90 minutos</option></select>
+          </label>
+          <label class="field span2"><span>Objetivo</span>
+            <select id="fGoal">
+              <option value="weight-loss">Pérdida de peso y tonificación</option>
+              <option value="strength">Fuerza y resistencia</option>
+              <option value="flexibility">Flexibilidad y movilidad</option>
+              <option value="posture">Corrección postural</option>
+              <option value="general">Bienestar general</option>
+            </select>
+          </label>
+          <label class="field span2"><span>Modalidad</span>
+            <select id="fMode"><option value="online">Online</option><option value="presencial">Presencial (Italia)</option><option value="mixta">Online y presencial</option></select>
+          </label>
+        </div>
+
+        <p class="label mt">Días que propones</p>
+        <div class="days" id="fWeek">
+          <button type="button" data-d="0">Lun</button><button type="button" data-d="1">Mar</button><button type="button" data-d="2">Mié</button><button type="button" data-d="3">Jue</button><button type="button" data-d="4">Vie</button><button type="button" data-d="5">Sáb</button><button type="button" data-d="6">Dom</button>
+        </div>
+
+        <label class="check mt"><input type="checkbox" id="fRoutine" checked><span>Incluir rutina de referencia en el PDF</span></label>
+
+        <p class="label mt">Presupuesto mensual</p>
+        <div class="grid3">
+          <label class="field"><span>Moneda</span><select id="fCur"><option value="EUR">Euro (€)</option><option value="USD">Dólar (US$)</option><option value="ARS">Peso argentino (AR$)</option></select></label>
+          <label class="field"><span>Tarifa por hora</span><input type="number" id="fRate" min="0" step="1" value="50"></label>
+          <label class="field"><span>Nutrición / mes</span><input type="number" id="fNutri" min="0" step="1" value="0"></label>
+          <label class="field"><span>Descuento %</span><input type="number" id="fDisc" min="0" max="100" step="1" value="0"></label>
+        </div>
+
+        <div class="quote" id="quote">
+          <div class="q-row"><span id="qSesLabel">Sesiones de Pilates</span><b id="qPil">—</b></div>
+          <div class="q-row" id="qNutRow"><span>Asesoría nutricional</span><b id="qNut">—</b></div>
+          <div class="q-row" id="qDiscRow"><span id="qDiscLabel">Descuento</span><b id="qDisc">—</b></div>
+          <div class="q-total"><span>Total mensual</span><b id="qTotal">—</b></div>
+        </div>
+
+        <label class="field mt"><span>Mensaje personal para el cliente</span><textarea id="fNote" rows="4" placeholder="Opcional. Aparece al inicio del PDF. Si lo dejas vacío, se usa un texto de bienvenida."></textarea></label>
+
+        <p class="form-msg" id="propMsg" role="status"></p>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" id="saveBtn">Guardar</button>
+          <button class="btn btn-ghost" type="button" id="previewBtn">Vista previa</button>
+          <button class="btn btn-dark" type="button" id="pdfBtn">Descargar PDF</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script type="module" src="js/admin.js?v=1"></script>
 </body>
 </html>

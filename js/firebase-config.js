@@ -83,6 +83,7 @@ async function updateConsultation(consultationId, updateData) {
 }
 
 export {
+  app,
   db,
   generateConsultationId,
   saveConsultation,
